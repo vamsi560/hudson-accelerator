@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Specifications - PNC UI Accelerator Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--spacing-xl) 0;
+            background: var(--color-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .spec-table th,
+        .spec-table td {
+            padding: var(--spacing-md);
+            text-align: left;
+            border-bottom: 1px solid var(--color-gray-200);
+        }
+        .spec-table th {
+            background: var(--color-gray-50);
+            font-weight: 600;
+            color: var(--color-gray-800);
+        }
+        .spec-table tbody tr:hover {
+            background: var(--color-gray-50);
+        }
+        .interface-definition {
+            background: var(--color-gray-900);
+            color: var(--color-gray-100);
+            padding: var(--spacing-xl);
+            border-radius: 8px;
+            margin: var(--spacing-lg) 0;
+            font-family: var(--font-family-mono);
+            font-size: 0.875rem;
+            overflow-x: auto;
+        }
+        .config-example {
+            background: var(--color-white);
+            border: 1px solid var(--color-gray-200);
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+        .requirement-badge {
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+            margin: var(--spacing-xs);
+        }
+        .version-tag {
+            background: var(--color-success);
+            color: var(--color-white);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .browser-support {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+        .browser-card {
+            text-align: center;
+            padding: var(--spacing-lg);
+            border: 1px solid var(--color-gray-200);
+            border-radius: 8px;
+            background: var(--color-white);
+        }
+        .browser-icon {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+        .property-list {
+            background: var(--color-gray-50);
+            border-radius: 6px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-md) 0;
+        }
+        .property-list dt {
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+        .property-list dd {
+            margin-bottom: var(--spacing-md);
+            color: var(--color-gray-600);
+            margin-left: var(--spacing-lg);
+        }
+        .api-method {
+            background: var(--color-white);
+            border: 1px solid var(--color-gray-200);
+            border-radius: 6px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-md) 0;
+        }
+        .api-method h4 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+        .parameter {
+            background: var(--color-gray-50);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: 4px;
+            margin: var(--spacing-xs) 0;
+            font-family: var(--font-family-mono);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>PNC UI Accelerator</h2>
+            <p>Documentation</p>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="diagrams.html">Technical Diagrams</a></li>
+            <li><a href="technical-specs.html" class="active">Technical Specs</a></li>
+            <li><a href="development-guide.html">Development Guide</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header class="page-header">
+            <h1>⚙️ Technical Specifications</h1>
+            <p class="page-subtitle">Implementation details, component interfaces, and coding standards</p>
+        </header>
+
+        <div class="content">
+            <section id="technology-stack">
+                <h2>🛠️ Technology Stack</h2>
+                
+                <h3>Core Technologies</h3>
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Technology</th>
+                            <th>Version</th>
+                            <th>Purpose</th>
+                            <th>Configuration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Angular</strong></td>
+                            <td><span class="version-tag">20.x</span></td>
+                            <td>Frontend framework with zoneless architecture</td>
+                            <td>Standalone components, OnPush detection</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TypeScript</strong></td>
+                            <td><span class="version-tag">5.7+</span></td>
+                            <td>Type-safe JavaScript with strict configuration</td>
+                            <td>Strict mode, path mapping, decorators</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SCSS</strong></td>
+                            <td><span class="version-tag">1.77+</span></td>
+                            <td>CSS preprocessing with design token integration</td>
+                            <td>Design token imports, mixins, variables</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RxJS</strong></td>
+                            <td><span class="version-tag">7.8+</span></td>
+                            <td>Reactive programming for async operations</td>
+                            <td>Observable streams, operators, error handling</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Angular CDK</strong></td>
+                            <td><span class="version-tag">20.x</span></td>
+                            <td>Component development kit for advanced UI</td>
+                            <td>Virtual scrolling, accessibility, layout</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Development Dependencies</h3>
+                <div class="config-example">
+                    <h4>package.json Dependencies</h4>
+                    <div class="code-block">
+                        <pre><code>{
+  "dependencies": {
+    "@angular/core": "^20.0.0",
+    "@angular/common": "^20.0.0",
+    "@angular/router": "^20.0.0",
+    "@angular/forms": "^20.0.0",
+    "@angular/cdk": "^20.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "devDependencies": {
+    "@angular/cli": "^20.0.0",
+    "@angular/build": "^20.0.0",
+    "typescript": "~5.7.0",
+    "sass": "^1.77.0",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "prettier": "^3.0.0",
+    "jest": "^29.0.0",
+    "cypress": "^13.0.0"
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Browser Support Matrix</h3>
+                <div class="browser-support">
+                    <div class="browser-card">
+                        <div class="browser-icon">🔵</div>
+                        <h4>Chrome</h4>
+                        <p><strong>90+</strong></p>
+                        <p>Full Support</p>
+                    </div>
+                    <div class="browser-card">
+                        <div class="browser-icon">🟠</div>
+                        <h4>Firefox</h4>
+                        <p><strong>88+</strong></p>
+                        <p>Full Support</p>
+                    </div>
+                    <div class="browser-card">
+                        <div class="browser-icon">🔵</div>
+                        <h4>Safari</h4>
+                        <p><strong>14+</strong></p>
+                        <p>Full Support</p>
+                    </div>
+                    <div class="browser-card">
+                        <div class="browser-icon">🔵</div>
+                        <h4>Edge</h4>
+                        <p><strong>90+</strong></p>
+                        <p>Full Support</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="project-configuration">
+                <h2>⚙️ Project Configuration</h2>
+                
+                <h3>TypeScript Configuration</h3>
+                <div class="config-example">
+                    <h4>tsconfig.json</h4>
+                    <div class="code-block">
+                        <pre><code>{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": "./",
+    "outDir": "./dist/out-tsc",
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "lib": ["ES2022", "dom"],
+    "paths": {
+      "@common/*": ["src/common/*"],
+      "@renderer/*": ["src/renderer/*"],
+      "@design-tokens/*": ["src/design-tokens/*"],
+      "@assets/*": ["src/assets/*"]
+    }
+  },
+  "angularCompilerOptions": {
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>ESLint Configuration</h3>
+                <div class="config-example">
+                    <h4>Key ESLint Rules</h4>
+                    <div class="property-list">
+                        <dl>
+                            <dt>@angular-eslint/directive-selector</dt>
+                            <dd>Enforces 'pnc' prefix for directives with camelCase style</dd>
+                            
+                            <dt>@angular-eslint/component-selector</dt>
+                            <dd>Enforces 'pnc' prefix for components with kebab-case style</dd>
+                            
+                            <dt>@typescript-eslint/no-explicit-any</dt>
+                            <dd>Warns against using 'any' type (promotes type safety)</dd>
+                            
+                            <dt>@typescript-eslint/no-unused-vars</dt>
+                            <dd>Errors on unused variables (code cleanliness)</dd>
+                        </dl>
+                    </div>
+                </div>
+
+                <h3>Angular Configuration</h3>
+                <div class="config-example">
+                    <h4>angular.json Build Options</h4>
+                    <div class="code-block">
+                        <pre><code>{
+  "build": {
+    "builder": "@angular/build:application",
+    "options": {
+      "outputPath": "dist/pnc-ui-accelerator",
+      "index": "src/index.html",
+      "browser": "src/main.ts",
+      "polyfills": ["zone.js"],
+      "tsConfig": "tsconfig.app.json",
+      "inlineStyleLanguage": "scss",
+      "assets": ["src/favicon.ico", "src/assets"],
+      "styles": [
+        "src/design-tokens/index.scss",
+        "src/styles.scss"
+      ],
+      "stylePreprocessorOptions": {
+        "includePaths": ["src/design-tokens"]
+      }
+    }
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="component-specifications">
+                <h2>🧩 Component Specifications</h2>
+                
+                <h3>Base Component Interface</h3>
+                <div class="interface-definition">
+                    <pre><code>/**
+ * Base interface that all common components should implement
+ */
+export interface BaseComponent {
+  /** Unique identifier for the component instance */
+  readonly id: string;
+  
+  /** Whether the component is disabled */
+  disabled: InputSignal&lt;boolean&gt;;
+  
+  /** CSS class names to apply to the component */
+  className: InputSignal&lt;string&gt;;
+  
+  /** ARIA label for accessibility */
+  ariaLabel: InputSignal&lt;string&gt;;
+}
+
+/**
+ * Interface for form input components
+ */
+export interface FormInputComponent&lt;T = any&gt; extends BaseComponent {
+  /** Current value of the input */
+  model: WritableSignal&lt;T&gt;;
+  
+  /** Whether the field is required */
+  required: InputSignal&lt;boolean&gt;;
+  
+  /** Validation error message */
+  error: Signal&lt;string | null&gt;;
+  
+  /** Whether the field has been touched by user */
+  touched: Signal&lt;boolean&gt;;
+  
+  /** Value change event emitter */
+  modelChange: OutputEmitterRef&lt;T&gt;;
+  
+  /** Focus event emitter */
+  focus: OutputEmitterRef&lt;void&gt;;
+  
+  /** Blur event emitter */
+  blur: OutputEmitterRef&lt;void&gt;;
+}</code></pre>
+                </div>
+
+                <h3>Component Implementation Standards</h3>
+                <div class="feature-card">
+                    <h4>Standalone Component Template</h4>
+                    <div class="property-list">
+                        <dl>
+                            <dt>Selector Convention</dt>
+                            <dd>All components use 'pnc-' prefix with kebab-case naming</dd>
+                            
+                            <dt>Standalone Components</dt>
+                            <dd>All components are standalone with explicit imports</dd>
+                            
+                            <dt>Change Detection</dt>
+                            <dd>OnPush strategy with signal-based reactivity</dd>
+                            
+                            <dt>Host Bindings</dt>
+                            <dd>CSS classes and ARIA attributes bound through host property</dd>
+                        </dl>
+                    </div>
+                </div>
+
+                <div class="config-example">
+                    <h4>Component Implementation Example</h4>
+                    <div class="code-block">
+                        <pre><code>@Component({
+  selector: 'pnc-text-field',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
+  template: `
+    &lt;div class="pnc-text-field" [class]="className()"&gt;
+      &lt;label [for]="fieldId" class="pnc-label"&gt;
+        {{ label() }}
+        &lt;span *ngIf="required()" class="pnc-required"&gt;*&lt;/span&gt;
+      &lt;/label&gt;
+      
+      &lt;input
+        [id]="fieldId"
+        [value]="model()"
+        [disabled]="disabled()"
+        [required]="required()"
+        [attr.aria-label]="ariaLabel()"
+        [attr.aria-invalid]="hasError()"
+        (input)="onInput($event)"
+        (focus)="onFocus()"
+        (blur)="onBlur()"
+        class="pnc-input"
+      /&gt;
+      
+      &lt;div *ngIf="hasError()" class="pnc-error-message" role="alert"&gt;
+        {{ error() }}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[class.pnc-component-disabled]': 'disabled()',
+    '[class.pnc-component-error]': 'hasError()',
+    '[class.pnc-component-required]': 'required()'
+  }
+})
+export class TextFieldComponent implements FormInputComponent&lt;string&gt; {
+  // Implementation details...
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Component API Standards</h3>
+                <div class="api-method">
+                    <h4>Input Properties</h4>
+                    <div class="parameter">model: InputSignal&lt;T&gt; - Component value (required)</div>
+                    <div class="parameter">label: InputSignal&lt;string&gt; - Field label (required)</div>
+                    <div class="parameter">disabled: InputSignal&lt;boolean&gt; - Disabled state (default: false)</div>
+                    <div class="parameter">required: InputSignal&lt;boolean&gt; - Required state (default: false)</div>
+                    <div class="parameter">className: InputSignal&lt;string&gt; - CSS classes (default: '')</div>
+                </div>
+
+                <div class="api-method">
+                    <h4>Output Properties</h4>
+                    <div class="parameter">modelChange: OutputEmitterRef&lt;T&gt; - Value change events</div>
+                    <div class="parameter">focus: OutputEmitterRef&lt;void&gt; - Focus events</div>
+                    <div class="parameter">blur: OutputEmitterRef&lt;void&gt; - Blur events</div>
+                </div>
+
+                <div class="api-method">
+                    <h4>Public Methods</h4>
+                    <div class="parameter">focus(): void - Programmatically focus the component</div>
+                    <div class="parameter">blur(): void - Programmatically blur the component</div>
+                    <div class="parameter">validate(): boolean - Trigger validation manually</div>
+                </div>
+            </section>
+
+            <section id="json-schema">
+                <h2>📄 JSON Schema Specifications</h2>
+                
+                <h3>Page Configuration Schema</h3>
+                <div class="interface-definition">
+                    <pre><code>export interface PageConfig {
+  /** Unique identifier for the page */
+  readonly id: string;
+  
+  /** Page layout type */
+  readonly layout?: LayoutKind;
+  
+  /** Page metadata for SEO and accessibility */
+  readonly metadata?: PageMetadata;
+  
+  /** Page node tree */
+  readonly nodes: readonly PageNode[];
+  
+  /** Form configuration if applicable */
+  readonly form?: FormConfig;
+  
+  /** Custom CSS classes */
+  readonly className?: string;
+  
+  /** Page theme override */
+  readonly theme?: ThemeConfig;
+}
+
+export interface PageNode {
+  /** Node type (layout or component) */
+  readonly type: NodeKind;
+  
+  /** Node properties */
+  readonly props?: Record&lt;string, unknown&gt;;
+  
+  /** Child nodes for layout nodes */
+  readonly children?: readonly PageNode[];
+  
+  /** Form bindings */
+  readonly bindings?: readonly FormBinding[];
+  
+  /** Validation rules */
+  readonly validators?: readonly ValidatorConfig[];
+  
+  /** Conditional display rules */
+  readonly conditions?: readonly ConditionConfig[];
+  
+  /** Custom CSS classes */
+  readonly className?: string;
+  
+  /** Accessibility attributes */
+  readonly accessibility?: AccessibilityConfig;
+}</code></pre>
+                </div>
+
+                <h3>Component Types</h3>
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Component Type</th>
+                            <th>Purpose</th>
+                            <th>Required Props</th>
+                            <th>Optional Props</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>textField</code></td>
+                            <td>Text input with validation</td>
+                            <td>label</td>
+                            <td>placeholder, type, maxLength, pattern</td>
+                        </tr>
+                        <tr>
+                            <td><code>radio</code></td>
+                            <td>Radio button group selection</td>
+                            <td>label, options</td>
+                            <td>orientation, description</td>
+                        </tr>
+                        <tr>
+                            <td><code>select</code></td>
+                            <td>Dropdown selection</td>
+                            <td>label, options</td>
+                            <td>placeholder, multiple, searchable</td>
+                        </tr>
+                        <tr>
+                            <td><code>button</code></td>
+                            <td>Action trigger</td>
+                            <td>label</td>
+                            <td>type, variant, size, icon</td>
+                        </tr>
+                        <tr>
+                            <td><code>heading</code></td>
+                            <td>Section headings</td>
+                            <td>text</td>
+                            <td>level, size, color</td>
+                        </tr>
+                        <tr>
+                            <td><code>text</code></td>
+                            <td>Static text content</td>
+                            <td>content</td>
+                            <td>size, weight, color, alignment</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Form Binding Configuration</h3>
+                <div class="interface-definition">
+                    <pre><code>export interface FormBinding {
+  /** Form control name */
+  readonly formControl: string;
+  
+  /** Default value */
+  readonly defaultValue?: unknown;
+  
+  /** Value transformation function */
+  readonly transform?: string;
+  
+  /** Two-way binding configuration */
+  readonly twoWay?: boolean;
+  
+  /** Debounce time for value changes */
+  readonly debounce?: number;
+  
+  /** Value format/mask */
+  readonly format?: string;
+}
+
+export interface ValidatorConfig {
+  /** Validator type */
+  readonly type: ValidatorKind;
+  
+  /** Validation parameters */
+  readonly params?: Record&lt;string, unknown&gt;;
+  
+  /** Error message */
+  readonly message: string;
+  
+  /** Error message parameters */
+  readonly messageParams?: Record&lt;string, unknown&gt;;
+  
+  /** Validation trigger */
+  readonly trigger?: 'onChange' | 'onBlur' | 'onSubmit';
+}</code></pre>
+                </div>
+
+                <h3>Example Page Configuration</h3>
+                <div class="config-example">
+                    <div class="code-block">
+                        <pre><code>{
+  "id": "medispa-customer-information",
+  "layout": "column",
+  "metadata": {
+    "title": "MediSpa - Customer Information",
+    "description": "Customer information form for MediSpa insurance quote flow"
+  },
+  "nodes": [
+    {
+      "type": "section",
+      "props": {
+        "title": "Type of Insured",
+        "className": "form-section"
+      },
+      "children": [
+        {
+          "type": "radio",
+          "props": {
+            "label": "Type of Insured *",
+            "name": "typeOfInsured",
+            "options": [
+              { "label": "Corporation", "value": "corporation" },
+              { "label": "Individual", "value": "individual" }
+            ]
+          },
+          "bindings": [
+            {
+              "formControl": "typeOfInsured",
+              "defaultValue": "corporation"
+            }
+          ],
+          "validators": [
+            {
+              "type": "required",
+              "message": "Type of insured is required"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="design-token-implementation">
+                <h2>🎨 Design Token Implementation</h2>
+                
+                <h3>Token Structure</h3>
+                <div class="config-example">
+                    <h4>SCSS Token Organization</h4>
+                    <div class="code-block">
+                        <pre><code>// _colors.scss
+:root {
+  // Primary Brand Colors
+  --pnc-color-primary-50: #eff6ff;
+  --pnc-color-primary-100: #dbeafe;
+  --pnc-color-primary-500: #3b82f6;
+  --pnc-color-primary-900: #1e3a8a;
+  
+  // Semantic Colors
+  --pnc-color-success: #16a34a;
+  --pnc-color-warning: #f59e0b;
+  --pnc-color-error: #ef4444;
+  
+  // Text Colors
+  --pnc-color-text-primary: var(--pnc-color-gray-900);
+  --pnc-color-text-secondary: var(--pnc-color-gray-600);
+  --pnc-color-text-muted: var(--pnc-color-gray-400);
+}
+
+// _typography.scss
+:root {
+  // Font Families
+  --pnc-font-family-sans: 'Inter', system-ui, sans-serif;
+  --pnc-font-family-mono: 'JetBrains Mono', monospace;
+  
+  // Font Sizes
+  --pnc-font-size-xs: 0.75rem;    // 12px
+  --pnc-font-size-sm: 0.875rem;   // 14px
+  --pnc-font-size-base: 1rem;     // 16px
+  --pnc-font-size-lg: 1.125rem;   // 18px
+  
+  // Typography Combinations
+  --pnc-typography-h1-size: var(--pnc-font-size-5xl);
+  --pnc-typography-h1-weight: var(--pnc-font-weight-bold);
+  --pnc-typography-body-size: var(--pnc-font-size-base);
+  --pnc-typography-body-weight: var(--pnc-font-weight-normal);
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>TypeScript Token Export</h3>
+                <div class="config-example">
+                    <h4>tokens.ts</h4>
+                    <div class="code-block">
+                        <pre><code>export const DESIGN_TOKENS = {
+  colors: {
+    primary: {
+      50: '#eff6ff',
+      100: '#dbeafe',
+      500: '#3b82f6',
+      900: '#1e3a8a'
+    },
+    semantic: {
+      success: '#10b981',
+      warning: '#f59e0b',
+      error: '#ef4444'
+    }
+  },
+  
+  spacing: {
+    xs: '0.25rem',
+    sm: '0.5rem',
+    md: '0.75rem',
+    lg: '1rem',
+    xl: '1.5rem',
+    '2xl': '2rem'
+  },
+  
+  typography: {
+    fontFamily: {
+      sans: 'var(--pnc-font-family-sans)',
+      mono: 'var(--pnc-font-family-mono)'
+    },
+    fontSize: {
+      xs: '0.75rem',
+      sm: '0.875rem',
+      base: '1rem',
+      lg: '1.125rem'
+    }
+  }
+} as const;</code></pre>
+                    </div>
+                </div>
+
+                <h3>Component Usage Patterns</h3>
+                <div class="api-method">
+                    <h4>SCSS Usage</h4>
+                    <div class="code-block">
+                        <pre><code>@import '../../../design-tokens/index.scss';
+
+.pnc-button {
+  padding: var(--pnc-spacing-md);
+  background-color: var(--pnc-color-primary-500);
+  border-radius: var(--pnc-radius-md);
+  color: var(--pnc-color-text-inverse);
+  
+  &:hover {
+    background-color: var(--pnc-color-primary-600);
+  }
+  
+  &:focus {
+    outline: 2px solid var(--pnc-color-focus);
+    outline-offset: 2px;
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="api-method">
+                    <h4>TypeScript Usage</h4>
+                    <div class="code-block">
+                        <pre><code>import { DESIGN_TOKENS } from '../design-tokens/tokens';
+
+@Component({
+  template: `
+    &lt;div [style.padding.px]="spacing.lg"&gt;
+      Dynamic content with token-based styling
+    &lt;/div&gt;
+  `
+})
+export class DynamicComponent {
+  readonly spacing = DESIGN_TOKENS.spacing;
+  readonly colors = DESIGN_TOKENS.colors;
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="performance-requirements">
+                <h2>⚡ Performance Requirements</h2>
+                
+                <h3>Performance Budget</h3>
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Target</th>
+                            <th>Measurement</th>
+                            <th>Tools</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>First Contentful Paint (FCP)</td>
+                            <td>&lt; 1.8s</td>
+                            <td>Time to first rendered content</td>
+                            <td>Lighthouse, Core Web Vitals</td>
+                        </tr>
+                        <tr>
+                            <td>Largest Contentful Paint (LCP)</td>
+                            <td>&lt; 2.5s</td>
+                            <td>Time to largest content element</td>
+                            <td>Lighthouse, Real User Monitoring</td>
+                        </tr>
+                        <tr>
+                            <td>First Input Delay (FID)</td>
+                            <td>&lt; 100ms</td>
+                            <td>Time from first interaction to response</td>
+                            <td>Field data, Chrome DevTools</td>
+                        </tr>
+                        <tr>
+                            <td>Cumulative Layout Shift (CLS)</td>
+                            <td>&lt; 0.1</td>
+                            <td>Visual stability of page layout</td>
+                            <td>Layout Shift API, Lighthouse</td>
+                        </tr>
+                        <tr>
+                            <td>Bundle Size (Main)</td>
+                            <td>&lt; 250KB</td>
+                            <td>Gzipped JavaScript bundle size</td>
+                            <td>Webpack Bundle Analyzer</td>
+                        </tr>
+                        <tr>
+                            <td>Component Render Time</td>
+                            <td>&lt; 16ms</td>
+                            <td>Time per frame at 60fps</td>
+                            <td>Angular DevTools, Performance API</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Optimization Strategies</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>📦 Bundle Optimization</h4>
+                        <ul class="requirement-list">
+                            <li><span class="requirement-badge">Code Splitting</span> Route-based lazy loading</li>
+                            <li><span class="requirement-badge">Tree Shaking</span> Eliminate unused code</li>
+                            <li><span class="requirement-badge">Minification</span> Reduce bundle size</li>
+                            <li><span class="requirement-badge">Compression</span> Gzip/Brotli compression</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>⚡ Runtime Performance</h4>
+                        <ul class="requirement-list">
+                            <li><span class="requirement-badge">OnPush</span> Optimized change detection</li>
+                            <li><span class="requirement-badge">Signals</span> Reactive state management</li>
+                            <li><span class="requirement-badge">Virtual Scrolling</span> Large dataset handling</li>
+                            <li><span class="requirement-badge">Memoization</span> Expensive operation caching</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>💾 Caching Strategy</h4>
+                        <ul class="requirement-list">
+                            <li><span class="requirement-badge">HTTP Cache</span> Asset caching headers</li>
+                            <li><span class="requirement-badge">Service Worker</span> Offline capability</li>
+                            <li><span class="requirement-badge">Memory Cache</span> Component-level caching</li>
+                            <li><span class="requirement-badge">CDN</span> Global asset distribution</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="accessibility-standards">
+                <h2>♿ Accessibility Standards</h2>
+                
+                <h3>WCAG 2.1 AA Compliance</h3>
+                <div class="feature-card">
+                    <h4>📋 Compliance Checklist</h4>
+                    
+                    <h5>Perceivable</h5>
+                    <ul class="requirement-list">
+                        <li><span class="requirement-badge">Color Contrast</span> 4.5:1 for normal text, 3:1 for large text</li>
+                        <li><span class="requirement-badge">Alt Text</span> All images have descriptive alternatives</li>
+                        <li><span class="requirement-badge">Semantic HTML</span> Proper heading hierarchy and landmarks</li>
+                        <li><span class="requirement-badge">Text Scaling</span> 200% zoom without horizontal scrolling</li>
+                    </ul>
+                    
+                    <h5>Operable</h5>
+                    <ul class="requirement-list">
+                        <li><span class="requirement-badge">Keyboard Navigation</span> All functionality accessible via keyboard</li>
+                        <li><span class="requirement-badge">Focus Management</span> Logical focus order and visible indicators</li>
+                        <li><span class="requirement-badge">No Seizures</span> No content flashing more than 3 times per second</li>
+                        <li><span class="requirement-badge">Skip Links</span> Navigation bypass mechanisms</li>
+                    </ul>
+                    
+                    <h5>Understandable</h5>
+                    <ul class="requirement-list">
+                        <li><span class="requirement-badge">Language</span> Page language identified programmatically</li>
+                        <li><span class="requirement-badge">Predictable</span> Consistent navigation and identification</li>
+                        <li><span class="requirement-badge">Input Assistance</span> Clear labels, instructions, and error messages</li>
+                        <li><span class="requirement-badge">Error Prevention</span> Confirmation for important actions</li>
+                    </ul>
+                    
+                    <h5>Robust</h5>
+                    <ul class="requirement-list">
+                        <li><span class="requirement-badge">Valid HTML</span> Standards-compliant markup</li>
+                        <li><span class="requirement-badge">ARIA</span> Proper roles, properties, and states</li>
+                        <li><span class="requirement-badge">Status Messages</span> Dynamic content changes announced</li>
+                        <li><span class="requirement-badge">Compatibility</span> Works with assistive technologies</li>
+                    </ul>
+                </div>
+
+                <h3>Implementation Requirements</h3>
+                <div class="interface-definition">
+                    <pre><code>// Accessibility implementation template
+@Component({
+  template: `
+    &lt;div 
+      class="pnc-component"
+      [attr.role]="role()"
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledBy()"
+      [attr.aria-describedby]="ariaDescribedBy()"
+      [attr.aria-expanded]="expanded()"
+      [attr.aria-disabled]="disabled()"
+      [attr.tabindex]="tabIndex()"
+    &gt;
+      &lt;!-- Visually hidden description for screen readers --&gt;
+      &lt;span *ngIf="description()" [id]="descriptionId" class="sr-only"&gt;
+        {{ description() }}
+      &lt;/span&gt;
+      
+      &lt;!-- Main content --&gt;
+      &lt;ng-content&gt;&lt;/ng-content&gt;
+      
+      &lt;!-- Live region for announcements --&gt;
+      &lt;div [id]="liveRegionId" aria-live="polite" aria-atomic="true" class="sr-only"&gt;
+        {{ announcement() }}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  `,
+  host: {
+    '(keydown)': 'onKeyDown($event)',
+    '(focus)': 'onFocus($event)',
+    '(blur)': 'onBlur($event)'
+  }
+})</code></pre>
+                </div>
+            </section>
+
+            <section id="testing-strategy">
+                <h2>🧪 Testing Strategy</h2>
+                
+                <h3>Testing Pyramid</h3>
+                <div class="layer-diagram">
+                    <div class="diagram-layer">
+                        <h4>🔍 Unit Tests (Jest)</h4>
+                        <p><strong>Coverage Target:</strong> 100% for component logic and pure functions</p>
+                        <div class="component-grid">
+                            <div class="component-node">Component Logic</div>
+                            <div class="component-node">Service Methods</div>
+                            <div class="component-node">Utility Functions</div>
+                            <div class="component-node">Validation Rules</div>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-layer">
+                        <h4>🔗 Integration Tests (TestBed)</h4>
+                        <p><strong>Coverage Target:</strong> Component + Service interactions</p>
+                        <div class="component-grid">
+                            <div class="component-node">Form Integration</div>
+                            <div class="component-node">Page Renderer</div>
+                            <div class="component-node">Layout Components</div>
+                            <div class="component-node">Data Services</div>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-layer">
+                        <h4>🌐 E2E Tests (Cypress)</h4>
+                        <p><strong>Coverage Target:</strong> User workflows and business scenarios</p>
+                        <div class="component-grid">
+                            <div class="component-node">Form Submission</div>
+                            <div class="component-node">Navigation Flows</div>
+                            <div class="component-node">Error Handling</div>
+                            <div class="component-node">Responsive Design</div>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-layer">
+                        <h4>♿ Accessibility Tests (jest-axe)</h4>
+                        <p><strong>Coverage Target:</strong> WCAG 2.1 AA compliance</p>
+                        <div class="component-grid">
+                            <div class="component-node">ARIA Attributes</div>
+                            <div class="component-node">Color Contrast</div>
+                            <div class="component-node">Keyboard Navigation</div>
+                            <div class="component-node">Screen Reader</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Test Configuration</h3>
+                <div class="config-example">
+                    <h4>Jest Configuration</h4>
+                    <div class="code-block">
+                        <pre><code>{
+  "preset": "jest-preset-angular",
+  "setupFilesAfterEnv": ["&lt;rootDir&gt;/src/test-setup.ts"],
+  "testMatch": ["**/*.spec.ts"],
+  "collectCoverageFrom": [
+    "src/**/*.ts",
+    "!src/**/*.d.ts",
+    "!src/main.ts",
+    "!src/**/*.stories.ts"
+  ],
+  "coverageThreshold": {
+    "global": {
+      "branches": 100,
+      "functions": 100,
+      "lines": 100,
+      "statements": 100
+    }
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

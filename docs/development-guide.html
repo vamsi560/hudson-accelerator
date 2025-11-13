@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development Guide - PNC UI Accelerator Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .workflow-diagram {
+            background: var(--color-white);
+            border-radius: 8px;
+            padding: var(--spacing-xl);
+            margin: var(--spacing-lg) 0;
+            box-shadow: var(--shadow-sm);
+        }
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin: var(--spacing-lg) 0;
+            padding: var(--spacing-lg);
+            background: var(--color-gray-50);
+            border-radius: 6px;
+            border-left: 4px solid var(--color-primary);
+        }
+        .workflow-step-icon {
+            font-size: 1.5rem;
+            margin-right: var(--spacing-md);
+            color: var(--color-primary);
+        }
+        .workflow-step-content h4 {
+            margin: 0 0 var(--spacing-xs) 0;
+            color: var(--color-primary);
+        }
+        .workflow-step-content p {
+            margin: 0;
+            color: var(--color-gray-600);
+        }
+        .prompt-template {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: var(--color-white);
+            padding: var(--spacing-xl);
+            border-radius: 8px;
+            margin: var(--spacing-lg) 0;
+        }
+        .prompt-template h4 {
+            color: var(--color-white);
+            margin-bottom: var(--spacing-sm);
+        }
+        .prompt-template .template-tags {
+            background: rgba(255, 255, 255, 0.2);
+            padding: var(--spacing-md);
+            border-radius: 4px;
+            margin: var(--spacing-md) 0;
+            font-family: var(--font-family-mono);
+            font-size: 0.875rem;
+        }
+        .checklist-item {
+            background: var(--color-white);
+            border: 1px solid var(--color-gray-200);
+            border-radius: 6px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-md) 0;
+            transition: border-color 0.2s ease;
+        }
+        .checklist-item:hover {
+            border-color: var(--color-primary);
+        }
+        .checklist-item input[type="checkbox"] {
+            margin-right: var(--spacing-sm);
+            transform: scale(1.2);
+        }
+        .checklist-item label {
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--color-gray-800);
+        }
+        .checklist-item .description {
+            color: var(--color-gray-600);
+            font-size: 0.875rem;
+            margin-top: var(--spacing-xs);
+        }
+        .tool-card {
+            background: var(--color-white);
+            border: 1px solid var(--color-gray-200);
+            border-radius: 8px;
+            padding: var(--spacing-xl);
+            margin: var(--spacing-md) 0;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .tool-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-primary);
+        }
+        .tool-card h4 {
+            color: var(--color-gray-800);
+            margin-bottom: var(--spacing-sm);
+        }
+        .tool-command {
+            background: var(--color-gray-100);
+            padding: var(--spacing-sm);
+            border-radius: 4px;
+            font-family: var(--font-family-mono);
+            font-size: 0.875rem;
+            margin-top: var(--spacing-sm);
+        }
+        .best-practice {
+            background: linear-gradient(90deg, var(--color-success) 0%, var(--color-success-light) 100%);
+            color: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: 6px;
+            margin: var(--spacing-md) 0;
+            border-left: 4px solid var(--color-success-dark);
+        }
+        .best-practice h4 {
+            color: var(--color-white);
+            margin-bottom: var(--spacing-sm);
+        }
+        .anti-pattern {
+            background: linear-gradient(90deg, var(--color-error) 0%, var(--color-error-light) 100%);
+            color: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: 6px;
+            margin: var(--spacing-md) 0;
+            border-left: 4px solid var(--color-error-dark);
+        }
+        .anti-pattern h4 {
+            color: var(--color-white);
+            margin-bottom: var(--spacing-sm);
+        }
+        .timeline {
+            position: relative;
+            padding-left: var(--spacing-xl);
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: var(--spacing-md);
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--color-primary);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-lg);
+            background: var(--color-white);
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-1 * var(--spacing-xl) - 4px);
+            top: var(--spacing-lg);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            border: 3px solid var(--color-white);
+        }
+        .ai-prompt-builder {
+            background: var(--color-gray-50);
+            border-radius: 8px;
+            padding: var(--spacing-xl);
+            margin: var(--spacing-lg) 0;
+        }
+        .prompt-section {
+            margin: var(--spacing-md) 0;
+        }
+        .prompt-section label {
+            display: block;
+            font-weight: 600;
+            color: var(--color-gray-800);
+            margin-bottom: var(--spacing-xs);
+        }
+        .prompt-section select,
+        .prompt-section textarea {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 1px solid var(--color-gray-300);
+            border-radius: 4px;
+            font-family: var(--font-family-base);
+        }
+        .prompt-section textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .generated-prompt {
+            background: var(--color-white);
+            border: 1px solid var(--color-primary);
+            border-radius: 4px;
+            padding: var(--spacing-lg);
+            margin-top: var(--spacing-md);
+            font-family: var(--font-family-mono);
+            font-size: 0.875rem;
+            white-space: pre-wrap;
+        }
+        .quality-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+        .metric-card {
+            text-align: center;
+            padding: var(--spacing-lg);
+            background: var(--color-white);
+            border: 1px solid var(--color-gray-200);
+            border-radius: 8px;
+        }
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        .metric-label {
+            color: var(--color-gray-600);
+            font-size: 0.875rem;
+            margin-top: var(--spacing-xs);
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>PNC UI Accelerator</h2>
+            <p>Documentation</p>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="diagrams.html">Technical Diagrams</a></li>
+            <li><a href="technical-specs.html">Technical Specs</a></li>
+            <li><a href="development-guide.html" class="active">Development Guide</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header class="page-header">
+            <h1>🚀 Development Guide</h1>
+            <p class="page-subtitle">AI-assisted development workflow, prompt engineering, and best practices</p>
+        </header>
+
+        <div class="content">
+            <section id="ai-assisted-development">
+                <h2>🤖 AI-Assisted Development Workflow</h2>
+                
+                <div class="workflow-diagram">
+                    <h3>Development Process Overview</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>1. 📋 Requirements Analysis</h4>
+                            <p>Break down user stories into specific, actionable development tasks using AI to analyze requirements and suggest implementation approaches.</p>
+                            <div class="code-block">
+                                <code>AI Prompt: "Analyze this user story and break it into development tasks: [USER_STORY]"</code>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h4>2. 🏗️ Component Design</h4>
+                            <p>Design component interfaces and JSON configurations with AI assistance for consistency and best practices.</p>
+                            <div class="code-block">
+                                <code>AI Prompt: "Design a component interface for [COMPONENT_TYPE] with props: [PROPS_LIST]"</code>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h4>3. 💻 Code Generation</h4>
+                            <p>Generate TypeScript components and JSON configurations using context-aware prompts and established patterns.</p>
+                            <div class="code-block">
+                                <code>AI Prompt: "Generate Angular 20 component following PNC patterns for [COMPONENT_NAME]"</code>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h4>4. 🧪 Test Creation</h4>
+                            <p>Create comprehensive test suites including unit, integration, and accessibility tests.</p>
+                            <div class="code-block">
+                                <code>AI Prompt: "Create Jest tests for component [COMPONENT] with 100% coverage including a11y"</code>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h4>5. 📝 Documentation</h4>
+                            <p>Generate component documentation, JSON schema definitions, and integration guides.</p>
+                            <div class="code-block">
+                                <code>AI Prompt: "Create documentation for [COMPONENT] including props, usage, and examples"</code>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h4>6. 🔍 Quality Assurance</h4>
+                            <p>Review code quality, performance implications, and accessibility compliance using AI-assisted analysis.</p>
+                            <div class="code-block">
+                                <code>AI Prompt: "Review this component for performance, a11y, and Angular best practices: [CODE]"</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>AI Development Principles</h3>
+                <div class="feature-grid">
+                    <div class="best-practice">
+                        <h4>✅ Best Practices</h4>
+                        <ul>
+                            <li><strong>Context-Rich Prompts:</strong> Always include existing code patterns and project structure in prompts</li>
+                            <li><strong>Incremental Development:</strong> Build components step-by-step with validation at each stage</li>
+                            <li><strong>Pattern Consistency:</strong> Reference existing components to maintain design system consistency</li>
+                            <li><strong>Test-Driven Approach:</strong> Generate tests alongside implementation code</li>
+                            <li><strong>Documentation First:</strong> Create component specifications before implementation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="anti-pattern">
+                        <h4>❌ Common Pitfalls</h4>
+                        <ul>
+                            <li><strong>Generic Prompts:</strong> Avoid vague requests without project context</li>
+                            <li><strong>Large Code Blocks:</strong> Don't generate entire features in single prompts</li>
+                            <li><strong>Missing Validation:</strong> Always validate generated code before integration</li>
+                            <li><strong>Pattern Deviation:</strong> Ensure generated code follows established patterns</li>
+                            <li><strong>Accessibility Oversight:</strong> Always include accessibility requirements in prompts</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="prompt-library">
+                <h2>📚 Prompt Engineering Library</h2>
+                
+                <h3>Component Development Prompts</h3>
+                
+                <div class="prompt-template">
+                    <h4>🧩 Component Creation</h4>
+                    <div class="template-tags">
+**Context:** Angular 20 standalone component in PNC UI Accelerator
+**Pattern:** OnPush, Signal-based, Design tokens
+**Requirements:** [SPECIFIC_REQUIREMENTS]
+
+Generate an Angular 20 standalone component for [COMPONENT_NAME] with:
+- TypeScript interface following BaseComponent pattern
+- Signal-based reactive properties
+- SCSS with design token usage
+- Accessibility attributes (ARIA, roles)
+- Form integration if applicable
+- Jest unit tests with 100% coverage
+- Component documentation
+
+**Existing Pattern Reference:** [REFERENCE_COMPONENT]
+**Design Tokens:** [APPLICABLE_TOKENS]
+**Accessibility Level:** WCAG 2.1 AA
+                    </div>
+                </div>
+
+                <div class="prompt-template">
+                    <h4>📄 JSON Configuration</h4>
+                    <div class="template-tags">
+**Context:** Page renderer JSON configuration
+**Schema:** PageConfig interface
+**Component Types:** [AVAILABLE_COMPONENTS]
+
+Create JSON configuration for [PAGE_NAME] with:
+- Form bindings for [FORM_FIELDS]
+- Validation rules: [VALIDATION_REQUIREMENTS]
+- Layout structure: [LAYOUT_TYPE]
+- Conditional logic: [CONDITIONS]
+- Accessibility metadata
+
+**Reference JSON:** [EXISTING_CONFIG]
+**Form Integration:** [FORM_REQUIREMENTS]
+**Validation Schema:** [SCHEMA_REQUIREMENTS]
+                    </div>
+                </div>
+
+                <div class="prompt-template">
+                    <h4>🧪 Test Suite Generation</h4>
+                    <div class="template-tags">
+**Context:** Jest testing for Angular 20 component
+**Coverage Target:** 100% (statements, branches, functions, lines)
+**Testing Types:** Unit, Integration, Accessibility
+
+Generate comprehensive test suite for [COMPONENT_NAME]:
+- Component instantiation and property testing
+- Signal reactivity and change detection
+- Form integration and validation
+- Accessibility compliance (jest-axe)
+- User interaction scenarios
+- Error handling and edge cases
+- Performance considerations
+
+**Component API:** [COMPONENT_INTERFACE]
+**Mock Requirements:** [SERVICE_DEPENDENCIES]
+**Accessibility Tests:** WCAG 2.1 AA compliance
+                    </div>
+                </div>
+
+                <div class="prompt-template">
+                    <h4>🎨 Design Token Integration</h4>
+                    <div class="template-tags">
+**Context:** SCSS with design token system
+**Token Categories:** colors, typography, spacing, elevation
+**Pattern:** CSS custom properties with semantic naming
+
+Create SCSS styles for [COMPONENT_NAME] using design tokens:
+- Component-specific token usage
+- Responsive breakpoint handling
+- State variations (hover, focus, disabled)
+- Theme-aware color schemes
+- Accessibility contrast compliance
+
+**Token Reference:** _tokens.scss, tokens.ts
+**Breakpoints:** [RESPONSIVE_REQUIREMENTS]
+**State Management:** [INTERACTION_STATES]
+                    </div>
+                </div>
+
+                <h3>Interactive Prompt Builder</h3>
+                <div class="ai-prompt-builder">
+                    <h4>🛠️ Custom Prompt Generator</h4>
+                    <div class="prompt-section">
+                        <label for="prompt-type">Prompt Type</label>
+                        <select id="prompt-type">
+                            <option value="component">Component Development</option>
+                            <option value="json">JSON Configuration</option>
+                            <option value="test">Test Suite</option>
+                            <option value="style">Styling/Design Tokens</option>
+                            <option value="documentation">Documentation</option>
+                            <option value="refactor">Code Refactoring</option>
+                        </select>
+                    </div>
+                    
+                    <div class="prompt-section">
+                        <label for="component-name">Component/Feature Name</label>
+                        <input type="text" id="component-name" placeholder="e.g., MultiSelectDropdown">
+                    </div>
+                    
+                    <div class="prompt-section">
+                        <label for="requirements">Specific Requirements</label>
+                        <textarea id="requirements" placeholder="Describe the functionality, props, behavior, or features needed..."></textarea>
+                    </div>
+                    
+                    <div class="prompt-section">
+                        <label for="context">Additional Context</label>
+                        <textarea id="context" placeholder="Reference components, existing patterns, constraints, or special considerations..."></textarea>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="generatePrompt()">Generate Prompt</button>
+                    
+                    <div id="generated-prompt" class="generated-prompt" style="display: none;"></div>
+                </div>
+            </section>
+
+            <section id="development-tools">
+                <h2>🛠️ Development Tools & Setup</h2>
+                
+                <div class="feature-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">💻</div>
+                        <h4>VS Code Extensions</h4>
+                        <ul style="text-align: left;">
+                            <li>Angular Language Service</li>
+                            <li>TypeScript Importer</li>
+                            <li>Prettier Code Formatter</li>
+                            <li>ESLint</li>
+                            <li>SCSS IntelliSense</li>
+                            <li>Auto Rename Tag</li>
+                            <li>GitLens</li>
+                        </ul>
+                        <div class="tool-command">
+                            code --install-extension Angular.ng-template
+                        </div>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">📦</div>
+                        <h4>Development Commands</h4>
+                        <ul style="text-align: left;">
+                            <li>Start dev server</li>
+                            <li>Run tests with watch</li>
+                            <li>Build for production</li>
+                            <li>Lint and format code</li>
+                            <li>Generate components</li>
+                            <li>Bundle analysis</li>
+                        </ul>
+                        <div class="tool-command">
+                            npm start
+                        </div>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">🧪</div>
+                        <h4>Testing Tools</h4>
+                        <ul style="text-align: left;">
+                            <li>Jest for unit testing</li>
+                            <li>Testing Library for utilities</li>
+                            <li>Cypress for E2E testing</li>
+                            <li>jest-axe for accessibility</li>
+                            <li>Angular TestBed</li>
+                            <li>Snapshot testing</li>
+                        </ul>
+                        <div class="tool-command">
+                            npm run test:coverage
+                        </div>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">📊</div>
+                        <h4>Quality Assurance</h4>
+                        <ul style="text-align: left;">
+                            <li>SonarQube integration</li>
+                            <li>Lighthouse CI</li>
+                            <li>Bundle analyzer</li>
+                            <li>Performance monitoring</li>
+                            <li>Accessibility scanner</li>
+                            <li>Code coverage reports</li>
+                        </ul>
+                        <div class="tool-command">
+                            npm run analyze
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Essential CLI Commands</h3>
+                <div class="config-example">
+                    <h4>Project Commands</h4>
+                    <div class="code-block">
+                        <pre><code># Development
+npm start                    # Start development server
+npm run build               # Build for production
+npm run test                # Run unit tests
+npm run test:watch          # Run tests in watch mode
+npm run test:coverage       # Generate coverage report
+npm run e2e                 # Run end-to-end tests
+
+# Code Quality
+npm run lint                # Run ESLint
+npm run lint:fix            # Fix ESLint issues
+npm run format              # Format code with Prettier
+npm run format:check        # Check code formatting
+
+# Component Generation
+ng generate component name  # Generate new component
+ng generate service name    # Generate new service
+ng generate guard name      # Generate route guard
+ng generate pipe name       # Generate pipe
+
+# Analysis & Optimization
+npm run analyze            # Bundle size analysis
+npm run lighthouse         # Performance audit
+npm run a11y-test         # Accessibility testing</code></pre>
+                    </div>
+                </div>
+
+                <h3>Environment Configuration</h3>
+                <div class="workflow-step">
+                    <div class="workflow-step-icon">⚙️</div>
+                    <div class="workflow-step-content">
+                        <h4>Development Environment Setup</h4>
+                        <p>Ensure Node.js 18+, npm 9+, and Angular CLI 20+ are installed. Configure VS Code with recommended extensions and workspace settings.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="coding-standards">
+                <h2>📏 Coding Standards & Guidelines</h2>
+                
+                <h3>TypeScript Best Practices</h3>
+                <div class="feature-card">
+                    <h4>🎯 Type Safety Guidelines</h4>
+                    
+                    <div class="best-practice">
+                        <h4>✅ Recommended Patterns</h4>
+                        <div class="code-block">
+                            <pre><code>// Use strict typing with interfaces
+interface ComponentProps {
+  readonly label: string;
+  readonly value: string | null;
+  readonly disabled?: boolean;
+}
+
+// Signal-based reactive properties
+const value = signal&lt;string | null&gt;(null);
+const computedValue = computed(() => value()?.toUpperCase());
+
+// Proper error handling with Result types
+type Result&lt;T, E&gt; = { success: true; data: T } | { success: false; error: E };
+
+// Immutable data patterns
+const updatedState = { ...currentState, newProperty: newValue };</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="anti-pattern">
+                        <h4>❌ Avoid These Patterns</h4>
+                        <div class="code-block">
+                            <pre><code>// Don't use 'any' type
+const data: any = getData(); // ❌
+
+// Don't mutate props directly
+this.props.value = newValue; // ❌
+
+// Don't use non-null assertions without good reason
+const result = getValue()!; // ❌
+
+// Don't ignore async/await patterns
+getData().then(data => process(data)); // ❌ Use async/await</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Component Development Standards</h3>
+                <div class="checklist-item">
+                    <label>
+                        <input type="checkbox"> Component follows standalone pattern with explicit imports
+                    </label>
+                    <div class="description">All components should be standalone with explicit dependency declarations</div>
+                </div>
+                
+                <div class="checklist-item">
+                    <label>
+                        <input type="checkbox"> Uses OnPush change detection strategy
+                    </label>
+                    <div class="description">Optimize performance with OnPush and signal-based reactivity</div>
+                </div>
+                
+                <div class="checklist-item">
+                    <label>
+                        <input type="checkbox"> Implements proper TypeScript interfaces
+                    </label>
+                    <div class="description">Define clear contracts with BaseComponent or FormInputComponent</div>
+                </div>
+                
+                <div class="checklist-item">
+                    <label>
+                        <input type="checkbox"> Uses design tokens for all styling
+                    </label>
+                    <div class="description">No hardcoded colors, spacing, or typography values</div>
+                </div>
+                
+                <div class="checklist-item">
+                    <label>
+                        <input type="checkbox"> Includes comprehensive accessibility attributes
+                    </label>
+                    <div class="description">ARIA labels, roles, keyboard navigation, and screen reader support</div>
+                </div>
+                
+                <div class="checklist-item">
+                    <label>
+                        <input type="checkbox"> Has 100% test coverage with multiple test types
+                    </label>
+                    <div class="description">Unit tests, integration tests, and accessibility tests</div>
+                </div>
+
+                <h3>Code Organization Patterns</h3>
+                <div class="workflow-diagram">
+                    <h4>File Structure Standards</h4>
+                    <div class="code-block">
+                        <pre><code>src/
+  common/
+    components/
+      [component-name]/
+        [component-name].component.ts      # Main component file
+        [component-name].component.scss    # Component styles
+        [component-name].component.spec.ts # Unit tests
+        [component-name].stories.ts        # Storybook stories (if applicable)
+        [component-name].types.ts          # Type definitions
+        index.ts                           # Public API exports
+        
+  renderer/
+    components/
+      dynamic-[component].component.ts     # Renderer-specific components
+      
+  design-tokens/
+    _[category].scss                       # Token category files
+    tokens.ts                              # TypeScript exports
+    
+  assets/
+    json-pages/
+      [page-name].json                     # Page configuration files</code></pre>
+                    </div>
+                </div>
+
+                <h3>Performance Guidelines</h3>
+                <div class="quality-metrics">
+                    <div class="metric-card">
+                        <div class="metric-value">&lt;16ms</div>
+                        <div class="metric-label">Render Time</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-value">&lt;250KB</div>
+                        <div class="metric-label">Bundle Size</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-value">&gt;95</div>
+                        <div class="metric-label">Lighthouse Score</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-value">100%</div>
+                        <div class="metric-label">Test Coverage</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="workflow-automation">
+                <h2>⚡ Workflow Automation</h2>
+                
+                <h3>Git Hooks & Automation</h3>
+                <div class="workflow-step">
+                    <div class="workflow-step-icon">🔗</div>
+                    <div class="workflow-step-content">
+                        <h4>Pre-commit Hooks</h4>
+                        <p>Automated code formatting, linting, and type checking before commits</p>
+                        <div class="code-block">
+                            <code>npm run pre-commit</code> → lint-staged → prettier → eslint → tsc --noEmit
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="workflow-step">
+                    <div class="workflow-step-icon">🧪</div>
+                    <div class="workflow-step-content">
+                        <h4>Pre-push Hooks</h4>
+                        <p>Run full test suite and build verification before pushing to remote</p>
+                        <div class="code-block">
+                            <code>npm run pre-push</code> → npm test → npm run build → npm run e2e
+                        </div>
+                    </div>
+                </div>
+
+                <h3>CI/CD Pipeline</h3>
+                <div class="config-example">
+                    <h4>GitHub Actions Workflow</h4>
+                    <div class="code-block">
+                        <pre><code>name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run linter
+        run: npm run lint
+      
+      - name: Run tests
+        run: npm run test:coverage
+      
+      - name: Run accessibility tests
+        run: npm run a11y-test
+      
+      - name: Build application
+        run: npm run build
+      
+      - name: Upload coverage reports
+        uses: codecov/codecov-action@v3</code></pre>
+                    </div>
+                </div>
+
+                <h3>Quality Gates</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>📊 Code Quality Metrics</h4>
+                        <ul>
+                            <li>Test coverage ≥ 100%</li>
+                            <li>ESLint errors = 0</li>
+                            <li>TypeScript strict mode</li>
+                            <li>No console statements in production</li>
+                            <li>Bundle size within budget</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>♿ Accessibility Gates</h4>
+                        <ul>
+                            <li>WCAG 2.1 AA compliance</li>
+                            <li>Color contrast ≥ 4.5:1</li>
+                            <li>Keyboard navigation</li>
+                            <li>Screen reader compatibility</li>
+                            <li>ARIA attributes validation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>⚡ Performance Gates</h4>
+                        <ul>
+                            <li>Lighthouse score ≥ 95</li>
+                            <li>First Contentful Paint &lt; 1.8s</li>
+                            <li>Largest Contentful Paint &lt; 2.5s</li>
+                            <li>Cumulative Layout Shift &lt; 0.1</li>
+                            <li>Time to Interactive &lt; 3.5s</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="troubleshooting">
+                <h2>🔧 Troubleshooting & Common Issues</h2>
+                
+                <h3>Development Issues</h3>
+                <div class="checklist-item">
+                    <label><strong>Component Not Rendering</strong></label>
+                    <div class="description">
+                        <ul>
+                            <li>Check if component is properly imported in standalone component imports</li>
+                            <li>Verify selector naming follows 'pnc-' prefix convention</li>
+                            <li>Ensure component is exported from index.ts barrel file</li>
+                            <li>Check for TypeScript compilation errors</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="checklist-item">
+                    <label><strong>Form Integration Issues</strong></label>
+                    <div class="description">
+                        <ul>
+                            <li>Verify FormControl binding in JSON configuration matches component model</li>
+                            <li>Check that validator configurations are properly structured</li>
+                            <li>Ensure two-way binding is correctly implemented with signals</li>
+                            <li>Test form submission and validation error display</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="checklist-item">
+                    <label><strong>Design Token Issues</strong></label>
+                    <div class="description">
+                        <ul>
+                            <li>Import design token SCSS files in component styles</li>
+                            <li>Use CSS custom property syntax: var(--pnc-color-primary)</li>
+                            <li>Check token naming consistency across files</li>
+                            <li>Verify token compilation in build output</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Performance Optimization</h3>
+                <div class="best-practice">
+                    <h4>🚀 Performance Checklist</h4>
+                    <ul>
+                        <li><strong>Change Detection:</strong> Use OnPush strategy and signal-based reactivity</li>
+                        <li><strong>Bundle Size:</strong> Implement lazy loading for feature modules</li>
+                        <li><strong>Memory Leaks:</strong> Unsubscribe from observables in component cleanup</li>
+                        <li><strong>Rendering:</strong> Use trackBy functions for large lists</li>
+                        <li><strong>Images:</strong> Implement lazy loading and responsive images</li>
+                    </ul>
+                </div>
+
+                <h3>Testing Challenges</h3>
+                <div class="config-example">
+                    <h4>Common Test Patterns</h4>
+                    <div class="code-block">
+                        <pre><code>// Testing signal-based components
+describe('Component with Signals', () => {
+  it('should react to signal changes', () => {
+    const fixture = TestBed.createComponent(TestComponent);
+    const component = fixture.componentInstance;
+    
+    // Update signal
+    component.value.set('new value');
+    fixture.detectChanges();
+    
+    expect(component.computedValue()).toBe('NEW VALUE');
+  });
+});
+
+// Testing accessibility
+describe('Accessibility', () => {
+  it('should have no accessibility violations', async () => {
+    const fixture = TestBed.createComponent(TestComponent);
+    const results = await axe(fixture.nativeElement);
+    expect(results).toHaveNoViolations();
+  });
+});</code></pre>
+                    </div>
+                </div>
+
+                <h3>Build & Deployment Issues</h3>
+                <div class="anti-pattern">
+                    <h4>🚨 Common Build Failures</h4>
+                    <ul>
+                        <li><strong>Missing Imports:</strong> Standalone components must explicitly import all dependencies</li>
+                        <li><strong>Circular Dependencies:</strong> Avoid importing barrel files that create cycles</li>
+                        <li><strong>Type Errors:</strong> Strict TypeScript configuration catches runtime issues</li>
+                        <li><strong>Asset Paths:</strong> Use relative paths for component assets</li>
+                        <li><strong>Environment Variables:</strong> Configure different environments properly</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="best-practices">
+                <h2>🏆 Development Best Practices</h2>
+                
+                <h3>Code Review Guidelines</h3>
+                <div class="workflow-step">
+                    <div class="workflow-step-icon">👁️</div>
+                    <div class="workflow-step-content">
+                        <h4>Review Checklist</h4>
+                        <ul>
+                            <li>Code follows established patterns and conventions</li>
+                            <li>All functions and classes have proper TypeScript types</li>
+                            <li>Component implements required accessibility features</li>
+                            <li>Test coverage meets 100% requirement</li>
+                            <li>Performance implications are considered</li>
+                            <li>Design tokens are used consistently</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Documentation Standards</h3>
+                <div class="best-practice">
+                    <h4>📚 Component Documentation Template</h4>
+                    <div class="code-block">
+                        <pre><code>/**
+ * @component TextFieldComponent
+ * @description A reusable text input field with validation and accessibility features
+ * 
+ * @example
+ * ```html
+ * &lt;pnc-text-field
+ *   [model]="nameField"
+ *   label="Full Name"
+ *   [required]="true"
+ *   (modelChange)="onNameChange($event)"
+ * &gt;&lt;/pnc-text-field&gt;
+ * ```
+ * 
+ * @accessibility
+ * - Supports keyboard navigation
+ * - Screen reader compatible
+ * - WCAG 2.1 AA compliant
+ * 
+ * @props
+ * - model: InputSignal&lt;string&gt; - Current input value
+ * - label: InputSignal&lt;string&gt; - Field label text
+ * - required: InputSignal&lt;boolean&gt; - Whether field is required
+ * 
+ * @events
+ * - modelChange: OutputEmitterRef&lt;string&gt; - Emits value changes
+ * - focus: OutputEmitterRef&lt;void&gt; - Emits on focus
+ * - blur: OutputEmitterRef&lt;void&gt; - Emits on blur
+ */</code></pre>
+                    </div>
+                </div>
+
+                <h3>Continuous Improvement</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>🔄 Regular Maintenance</h4>
+                        <ul>
+                            <li>Update dependencies monthly</li>
+                            <li>Review and refactor legacy code</li>
+                            <li>Optimize bundle sizes</li>
+                            <li>Update documentation</li>
+                            <li>Performance audits</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>📈 Metrics Monitoring</h4>
+                        <ul>
+                            <li>Core Web Vitals tracking</li>
+                            <li>Error rate monitoring</li>
+                            <li>User engagement metrics</li>
+                            <li>Accessibility compliance</li>
+                            <li>Code quality trends</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>🎓 Team Learning</h4>
+                        <ul>
+                            <li>Regular knowledge sharing</li>
+                            <li>Code review discussions</li>
+                            <li>Technology updates</li>
+                            <li>Best practice workshops</li>
+                            <li>Performance optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function generatePrompt() {
+            const promptType = document.getElementById('prompt-type').value;
+            const componentName = document.getElementById('component-name').value;
+            const requirements = document.getElementById('requirements').value;
+            const context = document.getElementById('context').value;
+            
+            let generatedPrompt = '';
+            
+            switch (promptType) {
+                case 'component':
+                    generatedPrompt = `**Context:** Angular 20 standalone component in PNC UI Accelerator
+**Pattern:** OnPush, Signal-based, Design tokens
+**Component:** ${componentName}
+
+Generate an Angular 20 standalone component for ${componentName} with:
+- TypeScript interface following BaseComponent pattern
+- Signal-based reactive properties  
+- SCSS with design token usage
+- Accessibility attributes (ARIA, roles)
+- Form integration if applicable
+- Jest unit tests with 100% coverage
+- Component documentation
+
+**Requirements:**
+${requirements}
+
+**Additional Context:**
+${context}
+
+**Design Tokens:** Use tokens from design-tokens/index.scss
+**Accessibility Level:** WCAG 2.1 AA
+**Testing:** Include unit, integration, and accessibility tests`;
+                    break;
+                    
+                case 'json':
+                    generatedPrompt = `**Context:** Page renderer JSON configuration  
+**Schema:** PageConfig interface
+**Page:** ${componentName}
+
+Create JSON configuration for ${componentName} with:
+- Form bindings and validation rules
+- Layout structure and component hierarchy
+- Conditional logic and accessibility metadata
+- Integration with existing component library
+
+**Requirements:**
+${requirements}
+
+**Additional Context:**
+${context}
+
+**Validation:** Include comprehensive validation rules
+**Form Integration:** Two-way binding with signals
+**Accessibility:** Include ARIA labels and descriptions`;
+                    break;
+                    
+                case 'test':
+                    generatedPrompt = `**Context:** Jest testing for Angular 20 component
+**Coverage Target:** 100% (statements, branches, functions, lines)
+**Component:** ${componentName}
+
+Generate comprehensive test suite for ${componentName}:
+- Component instantiation and property testing
+- Signal reactivity and change detection  
+- Form integration and validation
+- Accessibility compliance (jest-axe)
+- User interaction scenarios
+- Error handling and edge cases
+
+**Requirements:**
+${requirements}
+
+**Additional Context:**
+${context}
+
+**Testing Types:** Unit, Integration, Accessibility  
+**Mock Requirements:** Service dependencies and external APIs
+**Accessibility Tests:** WCAG 2.1 AA compliance verification`;
+                    break;
+                    
+                case 'style':
+                    generatedPrompt = `**Context:** SCSS with design token system
+**Token Categories:** colors, typography, spacing, elevation  
+**Component:** ${componentName}
+
+Create SCSS styles for ${componentName} using design tokens:
+- Component-specific token usage
+- Responsive breakpoint handling
+- State variations (hover, focus, disabled)
+- Theme-aware color schemes
+- Accessibility contrast compliance
+
+**Requirements:**
+${requirements}
+
+**Additional Context:**
+${context}
+
+**Token Reference:** Use variables from _tokens.scss
+**Responsive Design:** Mobile-first approach
+**Accessibility:** Ensure WCAG color contrast compliance`;
+                    break;
+                    
+                case 'documentation':
+                    generatedPrompt = `**Context:** Component documentation for ${componentName}
+**Audience:** Developers using the component library
+**Format:** JSDoc comments and usage examples
+
+Create comprehensive documentation for ${componentName}:
+- Component overview and purpose
+- Props, events, and public methods
+- Usage examples with code snippets
+- Accessibility features and guidelines
+- Integration notes and best practices
+
+**Requirements:**
+${requirements}
+
+**Additional Context:**
+${context}
+
+**Documentation Style:** Clear, concise, with practical examples
+**Code Examples:** Include TypeScript and template usage
+**Accessibility Notes:** WCAG compliance and screen reader support`;
+                    break;
+                    
+                case 'refactor':
+                    generatedPrompt = `**Context:** Code refactoring for improved maintainability
+**Target:** ${componentName}
+**Goals:** Performance, readability, type safety
+
+Refactor ${componentName} to improve:
+- Code organization and structure
+- Type safety and error handling
+- Performance optimizations
+- Maintainability and readability
+- Design pattern consistency
+
+**Requirements:**
+${requirements}
+
+**Additional Context:**
+${context}
+
+**Refactoring Guidelines:** Preserve functionality while improving code quality
+**Performance Focus:** Optimize change detection and bundle size
+**Type Safety:** Strengthen TypeScript usage and error handling`;
+                    break;
+            }
+            
+            const promptDisplay = document.getElementById('generated-prompt');
+            promptDisplay.textContent = generatedPrompt;
+            promptDisplay.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

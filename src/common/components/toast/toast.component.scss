@@ -1,0 +1,49 @@
+@use 'src/common/components/util/tokens' as tokens;
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: tokens.-16;
+  padding: tokens.-12 tokens.-20;
+  border-radius: tokens.-lg;
+  background: tokens.-elevated;
+  box-shadow: tokens.-md;
+
+  &[data-variant='success'] {
+    border-left: 4px solid tokens.-success;
+  }
+
+  &[data-variant='warning'] {
+    border-left: 4px solid tokens.-warning;
+  }
+
+  &[data-variant='error'] {
+    border-left: 4px solid tokens.-error;
+  }
+
+  &__message {
+    font: tokens.-body-medium;
+  }
+
+  &__close {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid tokens.-ring;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

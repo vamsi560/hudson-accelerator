@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+.date-picker {
+  display: block;
+  color: var(--pnc-color-text-primary, #0f172a);
+}
+
+.date-picker__label {
+  display: block;
+  font: var(--pnc-font-body-medium, 500 1rem/1.4 var(--pnc-font-family-base, 'Inter', sans-serif));
+  margin-block-end: var(--pnc-spacing-2, 0.5rem);
+}
+
+.date-picker__input {
+  width: 100%;
+  padding: var(--pnc-spacing-3, 0.75rem) var(--pnc-spacing-4, 1rem);
+  border-radius: var(--pnc-radius-md, 0.5rem);
+  border: 1px solid var(--pnc-color-border, rgba(15, 23, 42, 0.12));
+  background: var(--pnc-color-surface, #ffffff);
+  color: inherit;
+}
+
+.date-picker__input:focus-visible {
+  outline: 2px solid var(--pnc-color-primary-300, rgba(37, 99, 235, 0.4));
+  outline-offset: 2px;
+}
+
+.date-picker__hint,
+.date-picker__error {
+  display: block;
+  margin-block-start: var(--pnc-spacing-2, 0.5rem);
+  font: var(--pnc-font-body-small, 400 0.875rem/1.4 var(--pnc-font-family-base, 'Inter', sans-serif));
+}
+
+.date-picker__hint {
+  color: var(--pnc-color-text-muted, #64748b);
+}
+
+.date-picker__error {
+  color: var(--pnc-color-danger-500, #dc2626);
+}

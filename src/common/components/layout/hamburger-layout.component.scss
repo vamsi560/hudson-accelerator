@@ -1,0 +1,213 @@
+@import '../../../design-tokens/index.scss';
+
+.hamburger-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  &__overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 200;
+    opacity: 0;
+    animation: fade-in 0.3s ease forwards;
+
+    @media (min-width: 769px) {
+      display: none;
+    }
+  }
+
+  &__nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 320px;
+    background: var(--pnc-color-surface);
+    border-right: 1px solid var(--pnc-color-border);
+    box-shadow: var(--pnc-elevation-lg);
+    z-index: 300;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+
+    &--open {
+      transform: translateX(0);
+    }
+
+    @media (max-width: 480px) {
+      width: 280px;
+    }
+  }
+
+  &__nav-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--pnc-spacing-lg);
+  }
+
+  &__nav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--pnc-spacing-md);
+    margin-bottom: var(--pnc-spacing-md);
+    border-bottom: 1px solid var(--pnc-color-border);
+  }
+
+  &__nav-title {
+    font-size: var(--pnc-typography-h4-size);
+    font-weight: var(--pnc-typography-h4-weight);
+    color: var(--pnc-color-text);
+    margin: 0;
+  }
+
+  &__close-button {
+    background: none;
+    border: none;
+    font-size: var(--pnc-typography-xl-size);
+    color: var(--pnc-color-text-muted);
+    cursor: pointer;
+    padding: var(--pnc-spacing-xs);
+    border-radius: var(--pnc-radius-sm);
+    transition: all 0.2s ease;
+    line-height: 1;
+
+    &:hover {
+      background-color: var(--pnc-color-surface-muted);
+      color: var(--pnc-color-text);
+    }
+
+    &:focus {
+      outline: 2px solid var(--pnc-color-primary-400);
+      outline-offset: 2px;
+    }
+  }
+
+  &__stepper {
+    flex: 1;
+    margin-bottom: var(--pnc-spacing-lg);
+
+    ::ng-deep .stepper-nav {
+      &__list {
+        gap: var(--pnc-spacing-sm);
+      }
+
+      &__link {
+        padding: var(--pnc-spacing-sm);
+        border-radius: var(--pnc-radius-md);
+      }
+
+      &__marker {
+        width: 28px;
+        height: 28px;
+        font-size: var(--pnc-typography-sm-size);
+      }
+
+      &__label {
+        font-size: var(--pnc-typography-sm-size);
+      }
+
+      &__connector {
+        left: 13px;
+        top: 36px;
+        height: calc(100% + var(--pnc-spacing-sm) - 8px);
+      }
+    }
+  }
+
+  &__nav-extra {
+    padding-top: var(--pnc-spacing-md);
+    border-top: 1px solid var(--pnc-color-border);
+    margin-top: auto;
+  }
+
+  &__main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-top: 64px; // Header height
+  }
+
+  &__content {
+    flex: 1;
+    padding: var(--pnc-spacing-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+
+    @media (max-width: 768px) {
+      padding: var(--pnc-spacing-md);
+    }
+  }
+}
+
+// Animations
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Prevent body scroll when menu is open
+:host-context(body.menu-open) {
+  overflow: hidden;
+}
+
+// Focus management for accessibility
+.hamburger-layout__nav[aria-hidden="false"] {
+  .hamburger-layout__nav-title {
+    outline: none;
+  }
+}
+
+// Hide horizontal scrollbar on navigation
+.hamburger-layout__nav {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pnc-color-border) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--pnc-color-border);
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--pnc-color-text-muted);
+  }
+}
+
+// RTL support
+[dir="rtl"] .hamburger-layout {
+  &__nav {
+    left: auto;
+    right: 0;
+    border-right: none;
+    border-left: 1px solid var(--pnc-color-border);
+    transform: translateX(100%);
+
+    &--open {
+      transform: translateX(0);
+    }
+  }
+
+  &__stepper ::ng-deep .stepper-nav__connector {
+    left: auto;
+    right: 13px;
+  }
+}

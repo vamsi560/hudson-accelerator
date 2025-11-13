@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pnc-spacing-3, 0.75rem);
+  border: none;
+  padding: 0;
+}
+
+.radio-group__legend {
+  font: var(--pnc-font-body-medium, 500 1rem/1.4 var(--pnc-font-family-base, 'Inter', sans-serif));
+  margin-block-end: var(--pnc-spacing-2, 0.5rem);
+}
+
+.radio-group__option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pnc-spacing-2, 0.5rem);
+  padding: var(--pnc-spacing-3, 0.75rem) var(--pnc-spacing-4, 1rem);
+  border-radius: var(--pnc-radius-md, 0.5rem);
+  background: var(--pnc-color-surface-200, #e2e8f0);
+}
+
+.radio-group__input {
+  accent-color: var(--pnc-color-primary-500, #2563eb);
+}
+
+.radio-group__label {
+  font: var(--pnc-font-body-medium, 500 1rem/1.4 var(--pnc-font-family-base, 'Inter', sans-serif));
+}
+
+.radio-group__hint {
+  font: var(--pnc-font-body-small, 400 0.875rem/1.4 var(--pnc-font-family-base, 'Inter', sans-serif));
+  color: var(--pnc-color-text-muted, #64748b);
+}

@@ -1,0 +1,62 @@
+@use 'src/common/components/util/tokens' as tokens;
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(tokens.-neutral-900, 0.5);
+  }
+
+  &__panel {
+    position: relative;
+    z-index: 1;
+    width: min(640px, 90vw);
+    border-radius: tokens.-lg;
+    background: tokens.-elevated;
+    color: tokens.-primary;
+    box-shadow: tokens.-xl;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__header,
+  &__footer {
+    padding: tokens.-20 tokens.-24;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__body {
+    padding: tokens.-24;
+  }
+
+  &__close {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid tokens.-ring;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

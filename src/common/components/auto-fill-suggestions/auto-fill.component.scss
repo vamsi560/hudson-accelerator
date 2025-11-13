@@ -1,0 +1,52 @@
+@use 'src/common/components/util/tokens' as tokens;
+
+.auto-fill {
+  position: relative;
+
+  &__input {
+    width: 100%;
+    padding: tokens.-12 tokens.-16;
+    border: 1px solid tokens.-subtle;
+    border-radius: tokens.-md;
+
+    &:focus-visible {
+      outline: 2px solid tokens.-ring;
+      outline-offset: 2px;
+    }
+  }
+
+  &__list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    padding: tokens.-8 0;
+    background: tokens.-elevated;
+    border-radius: tokens.-md;
+    box-shadow: tokens.-lg;
+  }
+
+  &__option {
+    padding: tokens.-10 tokens.-16;
+    cursor: pointer;
+
+    &[data-active='true'],
+    &:hover,
+    &:focus-visible {
+      background: tokens.-muted;
+    }
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

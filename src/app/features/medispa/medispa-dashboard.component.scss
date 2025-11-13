@@ -1,0 +1,46 @@
+@use 'src/design-tokens/index';
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.medispa-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pnc-spacing-6);
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: clamp(var(--pnc-spacing-5), 5vw, var(--pnc-spacing-8));
+}
+
+:host ::ng-deep {
+  .medispa-dashboard__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pnc-spacing-3);
+    padding-block: var(--pnc-spacing-3);
+  }
+
+  .medispa-dashboard__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--pnc-spacing-5);
+  }
+
+  .medispa-dashboard__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pnc-spacing-3);
+  }
+
+  .medispa-dashboard__card .pnc-text {
+    color: var(--pnc-color-text-muted);
+  }
+}
+
+@media (max-width: 960px) {
+  .medispa-dashboard {
+    padding: clamp(var(--pnc-spacing-4), 6vw, var(--pnc-spacing-6));
+  }
+}

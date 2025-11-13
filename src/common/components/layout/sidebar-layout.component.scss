@@ -1,0 +1,243 @@
+@import '../../../design-tokens/index.scss';
+
+.sidebar-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  &__container {
+    display: flex;
+    flex: 1;
+    margin-top: 64px; // Header height
+  }
+
+  &__sidebar {
+    width: 320px;
+    background: var(--pnc-color-surface);
+    border-right: 1px solid var(--pnc-color-border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 64px; // Header height
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+    flex-shrink: 0;
+
+    @media (max-width: 1024px) {
+      width: 280px;
+    }
+
+    @media (max-width: 768px) {
+      display: none; // Hide sidebar on mobile, use hamburger layout instead
+    }
+  }
+
+  &__sidebar-content {
+    padding: var(--pnc-spacing-xl);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &__sidebar-header {
+    margin-bottom: var(--pnc-spacing-lg);
+    padding-bottom: var(--pnc-spacing-md);
+    border-bottom: 1px solid var(--pnc-color-border);
+  }
+
+  &__sidebar-title {
+    font-size: var(--pnc-typography-h4-size);
+    font-weight: var(--pnc-typography-h4-weight);
+    color: var(--pnc-color-text);
+    margin: 0 0 var(--pnc-spacing-sm) 0;
+  }
+
+  &__sidebar-description {
+    font-size: var(--pnc-typography-sm-size);
+    color: var(--pnc-color-text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  &__stepper {
+    flex: 1;
+    overflow-y: auto;
+
+    // Custom scrollbar for stepper area
+    scrollbar-width: thin;
+    scrollbar-color: var(--pnc-color-border) transparent;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--pnc-color-border);
+      border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background-color: var(--pnc-color-text-muted);
+    }
+  }
+
+  &__sidebar-extra {
+    margin-top: var(--pnc-spacing-lg);
+    padding-top: var(--pnc-spacing-lg);
+    border-top: 1px solid var(--pnc-color-border);
+  }
+
+  &__main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; // Allow content to shrink
+  }
+
+  &__content {
+    flex: 1;
+    padding: var(--pnc-spacing-xl);
+    max-width: none;
+
+    @media (max-width: 1024px) {
+      padding: var(--pnc-spacing-lg);
+    }
+
+    @media (max-width: 768px) {
+      padding: var(--pnc-spacing-md);
+    }
+  }
+}
+
+// Responsive behavior
+@media (max-width: 768px) {
+  .sidebar-layout {
+    &__container {
+      display: block; // Stack layout on mobile
+    }
+
+    &__main {
+      width: 100%;
+    }
+  }
+}
+
+// Custom sidebar width support
+.sidebar-layout {
+  &[data-sidebar-width="240px"] .sidebar-layout__sidebar {
+    width: 240px;
+  }
+
+  &[data-sidebar-width="280px"] .sidebar-layout__sidebar {
+    width: 280px;
+  }
+
+  &[data-sidebar-width="360px"] .sidebar-layout__sidebar {
+    width: 360px;
+  }
+
+  &[data-sidebar-width="400px"] .sidebar-layout__sidebar {
+    width: 400px;
+  }
+}
+
+// Compact sidebar variant
+.sidebar-layout--compact {
+  .sidebar-layout__sidebar {
+    width: 240px;
+
+    &-content {
+      padding: var(--pnc-spacing-lg);
+    }
+
+    &-title {
+      font-size: var(--pnc-typography-base-size);
+    }
+
+    &-description {
+      display: none;
+    }
+  }
+
+  .sidebar-layout__stepper {
+    ::ng-deep .stepper-nav {
+      &__description {
+        display: none;
+      }
+
+      &__label {
+        font-size: var(--pnc-typography-sm-size);
+      }
+    }
+  }
+}
+
+// Full-width content when sidebar is hidden
+.sidebar-layout--no-sidebar {
+  .sidebar-layout__sidebar {
+    display: none;
+  }
+
+  .sidebar-layout__main {
+    width: 100%;
+  }
+}
+
+// Print styles
+@media print {
+  .sidebar-layout {
+    &__sidebar {
+      display: none;
+    }
+
+    &__main {
+      width: 100%;
+    }
+
+    &__content {
+      padding: 0;
+    }
+  }
+}
+
+// RTL support
+[dir="rtl"] .sidebar-layout {
+  &__sidebar {
+    border-right: none;
+    border-left: 1px solid var(--pnc-color-border);
+    order: 1;
+  }
+
+  &__main {
+    order: 0;
+  }
+}
+
+// Focus management
+.sidebar-layout__sidebar {
+  &:focus-within {
+    outline: 2px solid var(--pnc-color-primary-400);
+    outline-offset: -2px;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .sidebar-layout {
+    &__sidebar {
+      border-color: var(--pnc-color-text);
+    }
+
+    &__sidebar-header {
+      border-color: var(--pnc-color-text);
+    }
+
+    &__sidebar-extra {
+      border-color: var(--pnc-color-text);
+    }
+  }
+}

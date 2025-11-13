@@ -1,0 +1,90 @@
+@use 'src/common/components/util/tokens' as tokens;
+
+.stepper {
+  display: flex;
+  gap: tokens.-16;
+  padding: 0;
+  margin: 0 0 tokens.-24 0;
+  list-style: none;
+
+  &__item {
+    flex: 1;
+  }
+
+  &__button {
+    width: 100%;
+    padding: tokens.-12 tokens.-16;
+    border-radius: tokens.-md;
+    border: 1px solid tokens.-subtle;
+    background: tokens.-muted;
+    color: tokens.-primary;
+    text-align: left;
+
+    &:focus-visible {
+      outline: 2px solid tokens.-ring;
+      outline-offset: 2px;
+    }
+  }
+
+  &__label {
+    font: tokens.-body-medium;
+  }
+
+  &__summary {
+    display: block;
+    margin-top: tokens.-4;
+    color: tokens.-muted;
+    font: tokens.-body-small;
+  }
+
+  &__optional {
+    display: inline-block;
+    margin-top: tokens.-4;
+    padding: 0 tokens.-8;
+    border-radius: tokens.-pill;
+    background: tokens.-accent;
+    color: tokens.-on-accent;
+    font: tokens.-body-small;
+  }
+
+  &__item--active .stepper__button {
+    border-color: tokens.-strong;
+    background: tokens.-primary;
+    color: tokens.-on-primary;
+  }
+
+  &__item--completed .stepper__button {
+    border-color: tokens.-success;
+  }
+
+  &__item--locked .stepper__button {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: tokens.-12;
+  }
+
+  &__control {
+    min-width: 120px;
+    padding: tokens.-12 tokens.-16;
+    border-radius: tokens.-md;
+    border: none;
+    background: tokens.-accent;
+    color: tokens.-on-accent;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid tokens.-ring;
+      outline-offset: 2px;
+    }
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "id": "fnol",
+  "metadata": {
+    "title": "Report a Claim",
+    "description": "Capture policy, loss, and contact details to initiate the claim review."
+  },
+  "nodes": [
+    {
+      "type": "stack",
+      "children": [
+        {
+          "type": "heading",
+          "props": {
+            "text": "Policy Information",
+            "level": 2
+          }
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "props": {
+                "span": 6
+              },
+              "children": [
+                {
+                  "type": "textField",
+                  "id": "policyNumber",
+                  "props": {
+                    "label": "Policy Number",
+                    "placeholder": "PNC-1234567"
+                  },
+                  "bindings": [
+                    {
+                      "formControl": "policyNumber",
+                      "defaultValue": ""
+                    }
+                  ],
+                  "validators": [
+                    {
+                      "type": "required",
+                      "message": "Policy number is required."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "props": {
+                "span": 6
+              },
+              "children": [
+                {
+                  "type": "textField",
+                  "id": "insuredName",
+                  "props": {
+                    "label": "Insured Name",
+                    "placeholder": "Jane Doe"
+                  },
+                  "bindings": [
+                    {
+                      "formControl": "insuredName",
+                      "defaultValue": ""
+                    }
+                  ],
+                  "validators": [
+                    {
+                      "type": "required",
+                      "message": "Insured name is required."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "props": {
+                "span": 6
+              },
+              "children": [
+                {
+                  "type": "dropdown",
+                  "id": "policyType",
+                  "props": {
+                    "label": "Policy Type",
+                    "placeholder": "Select type",
+                    "options": [
+                      { "label": "Auto", "value": "auto" },
+                      { "label": "Homeowners", "value": "homeowners" },
+                      { "label": "Commercial Property", "value": "commercial" }
+                    ]
+                  },
+                  "bindings": [
+                    {
+                      "formControl": "policyType",
+                      "defaultValue": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "props": {
+                "span": 6
+              },
+              "children": [
+                {
+                  "type": "date",
+                  "id": "effectiveDate",
+                  "props": {
+                    "label": "Policy Effective Date"
+                  },
+                  "bindings": [
+                    {
+                      "formControl": "effectiveDate",
+                      "defaultValue": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "children": [
+        {
+          "type": "heading",
+          "props": {
+            "text": "Loss Details",
+            "level": 2
+          }
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "props": {
+                "span": 6
+              },
+              "children": [
+                {
+                  "type": "date",
+                  "id": "lossDate",
+                  "props": {
+                    "label": "Date of Loss"
+                  },
+                  "bindings": [
+                    {
+                      "formControl": "lossDate",
+                      "defaultValue": null
+                    }
+                  ],
+                  "validators": [
+                    {
+                      "type": "required",
+                      "message": "Loss date is required."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "props": {
+                "span": 6
+              },
+              "children": [
+                {
+                  "type": "dropdown",
+                  "id": "causeOfLoss",
+                  "props": {
+                    "label": "Cause of Loss",
+                    "placeholder": "Select cause",
+                    "options": [
+                      { "label": "Weather", "value": "weather" },
+                      { "label": "Collision", "value": "collision" },
+                      { "label": "Fire", "value": "fire" },
+                      { "label": "Theft", "value": "theft" },
+                      { "label": "Other", "value": "other" }
+                    ]
+                  },
+                  "bindings": [
+                    {
+                      "formControl": "causeOfLoss",
+                      "defaultValue": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "props": {
+                "span": 12
+              },
+              "children": [
+                {
+                  "type": "textArea",
+                  "id": "lossDescription",
+                  "props": {
+                    "label": "Describe the Loss",
+                    "placeholder": "Provide a brief summary",
+                    "rows": 4
+                  },
+                  "bindings": [
+                    {
+                      "formControl": "lossDescription",
+                      "defaultValue": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "props": {
+                "span": 12
+              },
+              "children": [
+                {
+                  "type": "radio",
+                  "id": "injuriesReported",
+                  "props": {
+                    "label": "Were any injuries reported?",
+                    "options": [
+                      { "label": "Yes", "value": "yes" },
+                      { "label": "No", "value": "no" }
+                    ]
+                  },
+                  "bindings": [
+                    {
+                      "formControl": "injuriesReported",
+                      "defaultValue": "no"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "children": [
+        {
+          "type": "heading",
+          "props": {
+            "text": "Primary Contact",
+            "level": 2
+          }
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "props": {
+                "span": 6
+              },
+              "children": [
+                {
+                  "type": "textField",
+                  "id": "contactName",
+                  "props": {
+                    "label": "Contact Name"
+                  },
+                  "bindings": [
+                    {
+                      "formControl": "contactName",
+                      "defaultValue": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "props": {
+                "span": 6
+              },
+              "children": [
+                {
+                  "type": "textField",
+                  "id": "contactPhone",
+                  "props": {
+                    "label": "Contact Phone",
+                    "placeholder": "(555) 555-1234"
+                  },
+                  "bindings": [
+                    {
+                      "formControl": "contactPhone",
+                      "defaultValue": ""
+                    }
+                  ],
+                  "validators": [
+                    {
+                      "type": "pattern",
+                      "value": "^\\+?[0-9\\-()\\s]{7,}$",
+                      "message": "Provide a valid phone number."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "props": {
+                "span": 12
+              },
+              "children": [
+                {
+                  "type": "textField",
+                  "id": "contactEmail",
+                  "props": {
+                    "label": "Contact Email",
+                    "type": "email"
+                  },
+                  "bindings": [
+                    {
+                      "formControl": "contactEmail",
+                      "defaultValue": ""
+                    }
+                  ],
+                  "validators": [
+                    {
+                      "type": "email",
+                      "message": "Provide a valid email address."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "props": {
+        "title": "Submit"
+      },
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "props": {
+                "span": 6
+              },
+              "children": [
+                {
+                  "type": "button",
+                  "props": {
+                    "label": "Submit Claim",
+                    "variant": "primary",
+                    "fullWidth": true,
+                    "actions": [
+                      {
+                        "type": "submit"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "props": {
+                "span": 6
+              },
+              "children": [
+                {
+                  "type": "button",
+                  "props": {
+                    "label": "Reset",
+                    "variant": "secondary",
+                    "fullWidth": true,
+                    "actions": [
+                      {
+                        "type": "custom",
+                        "event": "resetForm"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+

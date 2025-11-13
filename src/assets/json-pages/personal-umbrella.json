@@ -1,0 +1,710 @@
+{
+	"quoteFlow": [
+		{
+			"id": "1",
+			"name": "Policy Details",
+			"endpoint": "/policyDetailsModel"
+		},
+		{
+			"id": "2",
+			"name": "Risk Questions",
+			"endpoint": "/riskQuestionsModel"
+		},
+		{
+			"id": "3",
+			"name": "Underwriter Questions",
+			"endpoint": "/underwriterQuestionsModel"
+		},
+		{
+			"id": "4",
+			"name": "Underlying Policy Details",
+			"endpoint": "/underlyingPolicyDetailsModel"
+		},
+		{
+			"id": "5",
+			"name": "Household Members",
+			"endpoint": "/householdMembersModel"
+		},
+		{
+			"id": "6",
+			"name": "Exposure Benefits",
+			"endpoint": "/exposureBenefitsModel"
+		},
+		{
+			"id": "7",
+			"name": "Coverage",
+			"endpoint": "/coverageModel"
+		},
+		{
+			"id": "8",
+			"name": "Quote Summary",
+			"endpoint": "/quoteSummaryModel"
+		}
+	],
+	"quoteSummaryModel": {
+		"fields": [
+			{
+				"component": "InfoSummary",
+				"isSummary": true,
+				"title": "Quote:",
+				"items": [
+					{ "title": "Total Premium", "value": "$877.00" },
+					{ "title": "Effective Date", "value": "10/22/2024" },
+					{ "title": "Expiration Date", "value": "10/22/2025" }
+				],
+				"description": "All underlying policies are written by Pekin Insurance.\nUnderlying home and auto liability limits are at least 500/500"
+			}
+		],
+		"buttons": [
+			{
+				"label": "Submit Quote",
+				"type": "submit",
+				"onClickHandler": "handleSubmitQuote"
+			}
+		]
+	},
+	"underlyingPolicyDetailsModel": {
+		"fields": [
+			{
+				"component": "Table",
+				"isSummary": true,
+				"columns": [
+					{ "key": "policyType", "label": "Policy Type" },
+					{ "key": "externalPolicy", "label": "External Policy" },
+					{ "key": "carrierName", "label": "Carrier Name" },
+					{ "key": "policyNumber", "label": "Policy Number" },
+					{ "key": "effectiveDate", "label": "Effective Date" },
+					{ "key": "expirationDate", "label": "Effective Date" },
+					{ "key": "retrievedPolicy", "label": "Retrieved Policy" }
+				],
+				"data": [
+					{
+						"policyType": "Homeowners",
+						"externalPolicy": "Yes",
+						"carrierName": "21st Century Assu...",
+						"policyNumber": "123",
+						"effectiveDate": "02/27/2025",
+						"expirationDate": "02/27/2025",
+						"retrievedPolicy": "No"
+					},
+
+					{
+						"policyType": "Personal Auto",
+						"externalPolicy": "No",
+						"carrierName": "Farmers Automob...",
+						"policyNumber": "123456",
+						"effectiveDate": "03/02/2025",
+						"expirationDate": "03/02/2025",
+						"retrievedPolicy": "No"
+					}
+				],
+				"title": " ",
+				"onEdit": true,
+				"onDelete": true
+			}
+		],
+		"buttons": [
+			{
+				"label": "Retrieve Account Policies",
+				"type": "button",
+				"onClickHandler": "handleRetrievePolicies"
+			},
+			{
+				"label": "+ Create Policy",
+				"type": "button",
+				"onClickHandler": "handleCreatePolicy"
+			}
+		]
+	},
+	"householdMembersModel": {
+		"fields": [
+			{
+				"label": "John Doe",
+				"description": "**/**/1966",
+				"component": "Checkbox",
+				"isSummary": true
+			},
+			{
+				"label": "Mary Doe",
+				"description": "**/**/1966",
+				"component": "Checkbox",
+				"isSummary": true
+			},
+			{
+				"title": "Member Details - John Doe",
+				"component": "Accordion",
+				"isSummary": true,
+				"isContentTable": true,
+				"defaultOpen": true,
+				"content": [
+					{ "title": "First Name", "value": "John" },
+					{ "title": "Last Name", "value": "Doe" },
+					{ "title": "Gender", "value": "Male" },
+					{ "title": "Date of Birth", "value": "**/**/1996" },
+					{ "title": "Marital Status", "value": "Single" },
+					{ "title": "Occupation", "value": "Accountant" },
+					{ "title": "SSN", "value": "***-**-1234" },
+					{
+						"title": "Address",
+						"value": "2209 Cheshire Dr., Aurora, IL 60502"
+					}
+				]
+			},
+			{
+				"title": "License Information",
+				"component": "Accordion",
+				"isSummary": true
+			},
+			{
+				"title": "Loss/Violation/Arrest/Impairment Information",
+				"component": "Accordion",
+				"isSummary": true
+			}
+		],
+		"buttons": [
+			{
+				"label": "+ Add Member",
+				"type": "button",
+				"onClickHandler": "handleAddMember"
+			},
+			{
+				"label": "Delete Selected",
+				"type": "button",
+				"onClickHandler": "handleDeleteSelected"
+			}
+		]
+	},
+	"riskQuestionsModel": {
+		"fields": [
+			{
+				"label": "Does the applicant own a dog?",
+				"name": "ownDog",
+				"component": "Radio",
+				"options": [
+					{ "label": "Yes", "value": "yes" },
+					{ "label": "No", "value": "no" }
+				],
+				"validationRules": {
+					"required": { "value": true, "errMessage": "Required" }
+				}
+			},
+			{
+				"label": "Any trampolines on premises?",
+				"name": "trampolines",
+				"component": "Radio",
+				"options": [
+					{ "label": "Yes", "value": "yes" },
+					{ "label": "No", "value": "no" }
+				],
+				"validationRules": {
+					"required": { "value": true, "errMessage": "Required" }
+				}
+			},
+			{
+				"label": "Any swimming pools on premises?",
+				"name": "swimmingPools",
+				"component": "Radio",
+				"options": [
+					{ "label": "Yes", "value": "yes" },
+					{ "label": "No", "value": "no" }
+				],
+				"validationRules": {
+					"required": { "value": true, "errMessage": "Required" }
+				}
+			},
+			{
+				"label": "Do any of the following apply to you or any member of your household?",
+				"name": "householdRisks",
+				"component": "Radio",
+				"options": [
+					{ "label": "Yes", "value": "yes" },
+					{ "label": "No", "value": "no" }
+				],
+				"validationRules": {
+					"required": { "value": true, "errMessage": "Required" }
+				},
+				"description": [
+					"Any personal autos insured with another carrier (excluding antique autos)",
+					"Any aircraft owned, leased, chartered or furnished for regular use",
+					"Any real estate, vehicles, or watercraft owned, hired, leased or regularly used, not covered by primary policies",
+					"Any residences owned in a foreign country",
+					"Any exotic animals in household",
+					"Any household members have an ineligible occupation",
+					"Any liability, libel, or slander claims on the primary or excess policy in the last 5 years",
+					"Any pending litigation, court proceedings, or judgements",
+					"Any household member in an LLC"
+				]
+			}
+		],
+		"buttons": [
+			{
+				"label": "Next",
+				"type": "submit",
+				"onClickHandler": "handleNext"
+			},
+			{
+				"label": "Cancel",
+				"type": "button",
+				"onClickHandler": "handleCancel"
+			}
+		]
+	},
+	"policyDetailsModel": {
+		"fields": [
+			{
+				"label": "Primary Named Insured",
+				"name": "primaryNamedInsured",
+				"component": "Select",
+				"options": [
+					{
+						"label": "-- Select --",
+						"value": ""
+					},
+					{
+						"label": "Omega Contractors",
+						"value": "omegaContractors"
+					}
+				],
+				"validationRules": {
+					"required": {
+						"value": true,
+						"errMessage": "Primary Named Insured is required"
+					}
+				}
+			},
+			{
+				"label": "SSN",
+				"name": "ssn",
+				"component": "TextInput",
+				"type": "text",
+				"mask": "***-**-####",
+				"validationRules": {
+					"required": {
+						"value": false,
+						"errMessage": "SSN is required"
+					}
+				}
+			},
+			{
+				"label": "Marital Status",
+				"name": "maritalStatus",
+				"component": "Select",
+				"options": [
+					{
+						"label": "-- Select --",
+						"value": ""
+					},
+					{ "label": "Single", "value": "single" },
+					{ "label": "Married", "value": "married" },
+					{ "label": "Divorced", "value": "divorced" },
+					{ "label": "Widowed", "value": "widowed" }
+				],
+				"validationRules": {
+					"required": {
+						"value": true,
+						"errMessage": "Marital Status is required"
+					}
+				}
+			},
+			{
+				"label": "Date of Birth",
+				"name": "dob",
+				"component": "DatePicker",
+				"type": "date",
+				"validationRules": {
+					"required": {
+						"value": true,
+						"errMessage": "Date of Birth is required"
+					}
+				}
+			},
+			{
+				"label": "Occupation",
+				"name": "occupation",
+				"component": "Select",
+				"options": [
+					{
+						"label": "-- Select --",
+						"value": ""
+					},
+					{ "label": "Accountant", "value": "accountant" }
+				],
+				"validationRules": {
+					"required": {
+						"value": true,
+						"errMessage": "Occupation is required"
+					}
+				}
+			},
+			{
+				"label": "Name Type",
+				"name": "nameType",
+				"component": "Select",
+				"options": [
+					{
+						"label": "-- Select --",
+						"value": ""
+					},
+					{ "label": "Insured/Spouse", "value": "insuredSpouse" },
+					{ "label": "Other", "value": "other" }
+				],
+				"validationRules": {
+					"required": {
+						"value": true,
+						"errMessage": "Name Type is required"
+					}
+				}
+			},
+			{
+				"label": "Coverage Start Date",
+				"name": "coverageStartDate",
+				"component": "DatePicker",
+				"type": "date",
+				"validationRules": {
+					"required": {
+						"value": true,
+						"errMessage": "Coverage Start Date is required"
+					}
+				}
+			},
+			{
+				"label": "Term Type",
+				"name": "termType",
+				"component": "Select",
+				"options": [
+					{
+						"label": "-- Select --",
+						"value": ""
+					},
+					{ "label": "Annual", "value": "annual" },
+					{ "label": "Other", "value": "other" }
+				],
+				"validationRules": {
+					"required": {
+						"value": true,
+						"errMessage": "Term Type is required"
+					}
+				}
+			},
+			{
+				"label": "Coverage End Date",
+				"name": "coverageEndDate",
+				"component": "DatePicker",
+				"type": "date",
+				"validationRules": {
+					"required": {
+						"value": true,
+						"errMessage": "Coverage End Date is required"
+					}
+				},
+				"dependsOn": [
+					{ "elementId": "coverageStartDate" },
+					{ "elementId": "termType" }
+				],
+				"autoCalculate": true
+			},
+			{
+				"label": "Policy's Rated State",
+				"name": "ratedState",
+				"component": "Select",
+				"options": [
+					{
+						"label": "-- Select --",
+						"value": ""
+					},
+					{ "label": "Alabama", "value": "AL" },
+					{ "label": "Alaska", "value": "AK" },
+					{ "label": "Arizona", "value": "AZ" },
+					{ "label": "Arkansas", "value": "AR" },
+					{ "label": "California", "value": "CA" },
+					{ "label": "Colorado", "value": "CO" },
+					{ "label": "Connecticut", "value": "CT" },
+					{ "label": "Delaware", "value": "DE" },
+					{ "label": "Florida", "value": "FL" },
+					{ "label": "Georgia", "value": "GA" },
+					{ "label": "Hawaii", "value": "HI" },
+					{ "label": "Idaho", "value": "ID" },
+					{ "label": "Illinois", "value": "IL" },
+					{ "label": "Indiana", "value": "IN" },
+					{ "label": "Iowa", "value": "IA" },
+					{ "label": "Kansas", "value": "KS" },
+					{ "label": "Kentucky", "value": "KY" },
+					{ "label": "Louisiana", "value": "LA" },
+					{ "label": "Maine", "value": "ME" },
+					{ "label": "Maryland", "value": "MD" },
+					{ "label": "Massachusetts", "value": "MA" },
+					{ "label": "Michigan", "value": "MI" },
+					{ "label": "Minnesota", "value": "MN" },
+					{ "label": "Mississippi", "value": "MS" },
+					{ "label": "Missouri", "value": "MO" },
+					{ "label": "Montana", "value": "MT" },
+					{ "label": "Nebraska", "value": "NE" },
+					{ "label": "Nevada", "value": "NV" },
+					{ "label": "New Hampshire", "value": "NH" },
+					{ "label": "New Jersey", "value": "NJ" },
+					{ "label": "New Mexico", "value": "NM" },
+					{ "label": "New York", "value": "NY" },
+					{ "label": "North Carolina", "value": "NC" },
+					{ "label": "North Dakota", "value": "ND" },
+					{ "label": "Ohio", "value": "OH" },
+					{ "label": "Oklahoma", "value": "OK" },
+					{ "label": "Oregon", "value": "OR" },
+					{ "label": "Pennsylvania", "value": "PA" },
+					{ "label": "Rhode Island", "value": "RI" },
+					{ "label": "South Carolina", "value": "SC" },
+					{ "label": "South Dakota", "value": "SD" },
+					{ "label": "Tennessee", "value": "TN" },
+					{ "label": "Texas", "value": "TX" },
+					{ "label": "Utah", "value": "UT" },
+					{ "label": "Vermont", "value": "VT" },
+					{ "label": "Virginia", "value": "VA" },
+					{ "label": "Washington", "value": "WA" },
+					{ "label": "West Virginia", "value": "WV" },
+					{ "label": "Wisconsin", "value": "WI" },
+					{ "label": "Wyoming", "value": "WY" }
+				],
+				"validationRules": {
+					"required": {
+						"value": true,
+						"errMessage": "Rated State is required"
+					}
+				}
+			},
+			{
+				"label": "Producer Code",
+				"name": "producerCode",
+				"component": "Select",
+				"options": [
+					{
+						"label": "-- Select --",
+						"value": ""
+					},
+					{
+						"label": "04250-0ED TINA M. STOUT",
+						"value": "04250-0ED TINA M. STOUT"
+					}
+				],
+				"validationRules": {
+					"required": {
+						"value": true,
+						"errMessage": "Producer Code is required"
+					}
+				}
+			}
+		],
+		"buttons": [
+			{
+				"label": "Add a Spouse and/or Additional Named Insured",
+				"type": "button",
+				"onClickHandler": "handleAddSpouseOrNamedInsured"
+			},
+			{
+				"label": "Add New Spouse/Named Insured",
+				"type": "button",
+				"onClickHandler": "handleAddNewSpouse"
+			},
+			{
+				"label": "Next",
+				"type": "submit",
+				"onClickHandler": "handleNext"
+			},
+			{
+				"label": "Cancel",
+				"type": "button",
+				"onClickHandler": "handleCancel"
+			}
+		]
+	},
+	"underwriterQuestionsModel": {
+		"fields": [
+			{
+				"label": "Are all your underlying policies written by Pekin Insurance?",
+				"name": "allPoliciesPekin",
+				"component": "Radio",
+				"options": [
+					{ "label": "Yes", "value": "yes" },
+					{ "label": "No", "value": "no" }
+				],
+				"validationRules": {
+					"required": { "value": true, "errMessage": "Required" }
+				}
+			},
+			{
+				"label": "Are your underlying home and auto liability limits at least 500/500?",
+				"name": "liabilityLimits500",
+				"component": "Radio",
+				"options": [
+					{ "label": "Yes", "value": "yes" },
+					{ "label": "No", "value": "no" }
+				],
+				"validationRules": {
+					"required": { "value": true, "errMessage": "Required" }
+				}
+			},
+			{
+				"label": "Do you employ any residence employees?",
+				"name": "residenceEmployees",
+				"component": "Radio",
+				"options": [
+					{ "label": "Yes", "value": "yes" },
+					{ "label": "No", "value": "no" }
+				],
+				"validationRules": {
+					"required": { "value": true, "errMessage": "Required" }
+				}
+			},
+			{
+				"label": "Do you hold any non-remunerative positions?",
+				"name": "nonRemunerativePositions",
+				"component": "Radio",
+				"options": [
+					{ "label": "Yes", "value": "yes" },
+					{ "label": "No", "value": "no" }
+				],
+				"validationRules": {
+					"required": { "value": true, "errMessage": "Required" }
+				}
+			},
+			{
+				"label": "Was any coverage declined, cancelled, or non-renewed in the last 5 years?",
+				"name": "coverageDeclined5Years",
+				"component": "Radio",
+				"options": [
+					{ "label": "Yes", "value": "yes" },
+					{ "label": "No", "value": "no" }
+				],
+				"validationRules": {
+					"required": { "value": true, "errMessage": "Required" }
+				}
+			},
+			{
+				"label": "Did the Insured have a Previous Policy?",
+				"name": "previousPolicy",
+				"component": "Radio",
+				"options": [
+					{ "label": "Yes", "value": "yes" },
+					{ "label": "No", "value": "no" }
+				],
+				"validationRules": {
+					"required": { "value": true, "errMessage": "Required" }
+				}
+			}
+		],
+		"buttons": [
+			{
+				"label": "Next",
+				"type": "submit",
+				"onClickHandler": "handleNext"
+			},
+			{
+				"label": "Cancel",
+				"type": "button",
+				"onClickHandler": "handleCancel"
+			}
+		]
+	},
+	"exposureBenefitsModel": {
+		"fields": [
+			{
+				"title": "Vehicle #1 Details",
+				"component": "Accordion",
+				"isSummary": true,
+				"isContentTable": true,
+				"defaultOpen": true,
+				"content": [
+					{
+						"title": "Vehicle Type",
+						"value": "Private Passenger Pickup"
+					},
+					{ "title": "Year", "value": "2020" },
+					{ "title": "Make", "value": "HONDA" },
+					{ "title": "Model", "value": "CIVIC" },
+					{
+						"title": "Underlying Policy",
+						"value": "Auto-Farmers Automobile"
+					}
+				]
+			},
+			{
+				"title": "Watercraft #1 Details",
+				"component": "Accordion",
+				"isSummary": true,
+				"isContentTable": true,
+				"defaultOpen": true,
+				"content": [
+					{
+						"title": "Watercraft Type",
+						"value": "Personal Watercraft"
+					},
+					{ "title": "Year", "value": "2020" },
+					{ "title": "Manufacturer", "value": "HONDA" },
+					{ "title": "Model", "value": "CBR" },
+					{ "title": "Length", "value": "18" },
+					{
+						"title": "Underlying Policy",
+						"value": "Auto-Farmers Automobile"
+					}
+				]
+			}
+		]
+	},
+	"coverageModel": {
+		"fields": [
+			{
+				"title": "Coverage",
+				"isSummary": true,
+				"component": "Accordion",
+				"defaultOpen": true,
+				"fields": [
+					{
+						"component": "Select",
+						"label": "Limit",
+						"name": "liabilityLimit",
+						"options": [
+							{ "label": "-- Select --", "value": "" },
+							{ "label": "100,000", "value": "100000" },
+							{ "label": "250,000", "value": "250000" },
+							{ "label": "500,000", "value": "500000" }
+						],
+						"required": true
+					},
+					{
+						"component": "Select",
+						"label": "Retention Limit",
+						"name": "retentionLimit",
+						"options": [
+							{ "label": "-- Select --", "value": "" },
+							{ "label": "100,000", "value": "100000" },
+							{ "label": "250,000", "value": "250000" },
+							{ "label": "500,000", "value": "500000" }
+						],
+						"required": true
+					}
+				]
+			},
+			{
+				"title": "Excess Coverage",
+				"isSummary": true,
+				"component": "Accordion",
+				"defaultOpen": true,
+				"fields": [
+					{
+						"component": "Select",
+						"label": "Uninsured Motorist/ Underinsured Motorist",
+						"name": "uninsuredMotorist/underinsuredMotorist",
+						"options": [
+							{ "label": "-- Select --", "value": "" },
+							{ "label": "100,000", "value": "100000" },
+							{ "label": "250,000", "value": "250000" },
+							{ "label": "500,000", "value": "500000" },
+							{ "label": "100,000", "value": "100000" },
+							{ "label": "250,000", "value": "250000" },
+							{ "label": "500,000", "value": "500000" }
+						],
+						"required": true
+					}
+				]
+			}
+		]
+	}
+}

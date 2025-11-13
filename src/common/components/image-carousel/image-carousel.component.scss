@@ -1,0 +1,66 @@
+@use 'src/common/components/util/tokens' as tokens;
+
+.image-carousel {
+  position: relative;
+  display: grid;
+  gap: tokens.$space-12;
+  justify-items: center;
+
+  &__viewport {
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: tokens.$radius-lg;
+    background: tokens.$surface-muted;
+  }
+
+  &__slide {
+    margin: 0;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    gap: tokens.$space-12;
+
+    button {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: tokens.$surface-accent;
+      color: tokens.$text-on-accent;
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid tokens.$focus-ring;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  &__dots {
+    display: flex;
+    gap: tokens.$space-8;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      cursor: pointer;
+      font-size: 1.25rem;
+      color: tokens.$text-muted;
+
+      &[aria-current='true'] {
+        color: tokens.$surface-accent;
+      }
+    }
+  }
+}

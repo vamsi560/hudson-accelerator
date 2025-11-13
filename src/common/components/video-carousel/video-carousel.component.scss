@@ -1,0 +1,61 @@
+@use 'src/common/components/util/tokens' as tokens;
+
+.video-carousel {
+  display: grid;
+  gap: tokens.$space-16;
+
+  &__viewport {
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 16 / 9;
+    background: tokens.$surface-muted;
+    border-radius: tokens.$radius-lg;
+    overflow: hidden;
+  }
+
+  &__player {
+    width: 100%;
+    height: 100%;
+    background: #000;
+  }
+
+  &__controls {
+    display: flex;
+    gap: tokens.$space-12;
+
+    button {
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 999px;
+      background: tokens.$surface-accent;
+      color: tokens.$text-on-accent;
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid tokens.$focus-ring;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: tokens.$space-8;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      padding: tokens.$space-8 tokens.$space-12;
+      border-radius: tokens.$radius-md;
+      background: tokens.$surface-elevated;
+      cursor: pointer;
+
+      &[aria-current='true'] {
+        background: tokens.$surface-accent;
+        color: tokens.$text-on-accent;
+      }
+    }
+  }
+}

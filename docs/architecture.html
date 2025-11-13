@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture - PNC UI Accelerator Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .architecture-diagram {
+            background: var(--color-white);
+            border-radius: 8px;
+            padding: var(--spacing-xl);
+            margin: var(--spacing-xl) 0;
+            border: 1px solid var(--color-gray-200);
+            overflow-x: auto;
+        }
+        .component-box {
+            background: var(--color-gray-100);
+            border: 2px solid var(--color-primary);
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-md);
+            display: inline-block;
+            min-width: 150px;
+            text-align: center;
+        }
+        .flow-arrow {
+            display: inline-block;
+            margin: 0 var(--spacing-md);
+            color: var(--color-primary);
+            font-size: 1.5rem;
+        }
+        .layer {
+            margin: var(--spacing-2xl) 0;
+            padding: var(--spacing-xl);
+            background: var(--color-gray-50);
+            border-radius: 8px;
+            border-left: 4px solid var(--color-primary);
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: var(--color-white);
+            padding: var(--spacing-xl);
+            border-radius: 12px;
+            margin: var(--spacing-xl) 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>PNC UI Accelerator</h2>
+            <p>Documentation</p>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="architecture.html" class="active">Architecture</a></li>
+            <li><a href="diagrams.html">Technical Diagrams</a></li>
+            <li><a href="technical-specs.html">Technical Specs</a></li>
+            <li><a href="development-guide.html">Development Guide</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header class="page-header">
+            <h1>🏗️ Architecture Documentation</h1>
+            <p class="page-subtitle">Complete system architecture, component relationships, and design patterns</p>
+        </header>
+
+        <div class="content">
+            <section id="project-overview">
+                <h2>📋 Project Overview</h2>
+                <p>The PNC UI Accelerator is a modern Angular 20 application built with a focus on:</p>
+                <ul class="architecture-list">
+                    <li><strong>Reusable components</strong> for Property & Casualty insurance flows</li>
+                    <li><strong>JSON-driven page rendering</strong> for dynamic form generation</li>
+                    <li><strong>Design token system</strong> for consistent theming</li>
+                    <li><strong>Signal-based state management</strong> with OnPush change detection</li>
+                    <li><strong>Responsive layout system</strong> with hamburger and sidebar navigation patterns</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h3>🛠️ Technology Stack</h3>
+                    <p><strong>Angular 20</strong> with Standalone Components • <strong>TypeScript</strong> with strict configuration • 
+                    <strong>SCSS</strong> with design token integration • <strong>Signals</strong> for reactive state management • 
+                    <strong>JSON Schema</strong> for page configuration • <strong>Material Design</strong> components (selective usage)</p>
+                </div>
+            </section>
+
+            <section id="architecture-diagram">
+                <h2>🏗️ System Architecture</h2>
+                <div class="architecture-diagram">
+                    <h3>Application Layers</h3>
+                    
+                    <div class="layer">
+                        <h4>🎨 Presentation Layer</h4>
+                        <div class="component-box">App Component</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="component-box">Angular Router</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="component-box">Layout Components</div>
+                        <p>Handles routing, layout selection, and top-level application structure</p>
+                    </div>
+                    
+                    <div class="layer">
+                        <h4>🧩 Layout System</h4>
+                        <div class="component-box">Hamburger Layout</div>
+                        <div class="component-box">Sidebar Layout</div>
+                        <div class="component-box">Header Component</div>
+                        <div class="component-box">Footer Component</div>
+                        <div class="component-box">Stepper Nav</div>
+                        <p>Responsive layout patterns with navigation components</p>
+                    </div>
+                    
+                    <div class="layer">
+                        <h4>🔧 Page Rendering Engine</h4>
+                        <div class="component-box">Page Renderer</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="component-box">Renderer Service</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="component-box">Component Registry</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="component-box">Dynamic Components</div>
+                        <p>JSON-to-component transformation with reactive form integration</p>
+                    </div>
+                    
+                    <div class="layer">
+                        <h4>🎯 Component Library</h4>
+                        <div class="component-box">Common Components</div>
+                        <div class="component-box">Form Controls</div>
+                        <div class="component-box">Layout Primitives</div>
+                        <div class="component-box">UI Elements</div>
+                        <p>Reusable UI components with design token integration</p>
+                    </div>
+                    
+                    <div class="layer">
+                        <h4>💾 Data & Configuration</h4>
+                        <div class="component-box">JSON Page Configs</div>
+                        <div class="component-box">Design Tokens</div>
+                        <div class="component-box">Form Schemas</div>
+                        <div class="component-box">Component Registry</div>
+                        <p>Configuration-driven architecture with type-safe schemas</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="core-components">
+                <h2>🔧 Core Components</h2>
+                
+                <h3>Page Renderer System</h3>
+                <div class="feature-card">
+                    <h4>Page Renderer Component</h4>
+                    <p>Central component that loads JSON page configurations and renders them as Angular components with reactive form integration.</p>
+                    <div class="code-block">
+                        <pre><code>@Component({
+  selector: 'pnc-page-renderer',
+  template: `
+    &lt;section class="page-renderer"&gt;
+      &lt;form [formGroup]="context.form"&gt;
+        &lt;pnc-renderer-outlet [nodes]="nodes()"&gt;&lt;/pnc-renderer-outlet&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  `
+})</code></pre>
+                    </div>
+                    <p><strong>Key Features:</strong></p>
+                    <ul>
+                        <li>Signal-based reactivity for performance</li>
+                        <li>Automatic form binding with validation</li>
+                        <li>Error boundary for failed page loads</li>
+                        <li>Metadata display for SEO and accessibility</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Page Renderer Service</h4>
+                    <p>Service responsible for loading, caching, and normalizing JSON page configurations.</p>
+                    <div class="code-block">
+                        <pre><code>@Injectable({ providedIn: 'root' })
+export class PageRendererService {
+  loadPageConfig(pageId: string): Observable&lt;PageConfig&gt;
+  clearCache(): void
+  listPages(): PageManifestEntry[]
+}</code></pre>
+                    </div>
+                    <p><strong>Data Flow:</strong></p>
+                    <ol>
+                        <li>Component requests page by ID</li>
+                        <li>Service checks in-memory cache first</li>
+                        <li>If not cached, loads from <code>/assets/json-pages/</code></li>
+                        <li>Normalizes configuration with defaults</li>
+                        <li>Caches result for future requests</li>
+                    </ol>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Component Registry</h4>
+                    <p>Type-safe mapping between JSON component types and Angular components.</p>
+                    <div class="code-block">
+                        <pre><code>export const DEFAULT_COMPONENT_REGISTRY: Record&lt;ComponentKind, Type&lt;unknown&gt;&gt; = {
+  heading: DynamicHeadingComponent,
+  text: DynamicTextComponent,
+  textField: DynamicTextFieldComponent,
+  radio: DynamicRadioGroupComponent,
+  button: DynamicButtonComponent,
+  // ...
+};</code></pre>
+                    </div>
+                    <p><strong>Extensibility:</strong> The registry can be customized through dependency injection for feature-specific components.</p>
+                </div>
+            </section>
+
+            <section id="design-token-system">
+                <h2>🎨 Design Token System</h2>
+                
+                <div class="highlight-box">
+                    <h3>Token Architecture</h3>
+                    <p>Our design token system provides a single source of truth for all design decisions, ensuring consistency across components and enabling powerful theming capabilities.</p>
+                </div>
+
+                <h3>Token Categories</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h4>🎨 Colors</h4>
+                        <p>Brand colors, semantic colors, text colors, background colors, and border colors with full palette ranges</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>📝 Typography</h4>
+                        <p>Font families, sizes, weights, line heights, and letter spacing with heading and body text variants</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>📏 Spacing</h4>
+                        <p>Consistent spacing scale based on 4px grid system for padding, margins, and layout gaps</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>🌟 Elevation</h4>
+                        <p>Box shadows for depth perception, focus states, and component hierarchy</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>⚡ Animation</h4>
+                        <p>Duration values, easing functions, and transition timing for consistent motion design</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>🎯 Breakpoints</h4>
+                        <p>Responsive design breakpoints for mobile, tablet, and desktop layouts</p>
+                    </div>
+                </div>
+
+                <h3>Implementation Pattern</h3>
+                <div class="code-block">
+                    <pre><code>// 1. Define primitive tokens
+--pnc-color-blue-500: #3b82f6;
+
+// 2. Create semantic aliases  
+--pnc-color-primary: var(--pnc-color-blue-500);
+
+// 3. Component-specific tokens
+--pnc-button-primary-bg: var(--pnc-color-primary);
+
+// 4. Usage in components
+.pnc-button {
+  background-color: var(--pnc-button-primary-bg);
+  padding: var(--pnc-spacing-md);
+  border-radius: var(--pnc-radius-md);
+}</code></pre>
+                </div>
+            </section>
+
+            <section id="layout-system">
+                <h2>📱 Layout System</h2>
+                
+                <h3>Responsive Layout Patterns</h3>
+                
+                <div class="feature-card">
+                    <h4>🍔 Hamburger Layout (Mobile-First)</h4>
+                    <p>Optimized for mobile devices with slide-out navigation and overlay interaction.</p>
+                    <p><strong>Features:</strong></p>
+                    <ul>
+                        <li>Touch-optimized interactions</li>
+                        <li>Slide-out navigation menu</li>
+                        <li>Stepper navigation in hamburger menu</li>
+                        <li>Progressive enhancement for larger screens</li>
+                    </ul>
+                    <p><strong>Breakpoints:</strong></p>
+                    <ul>
+                        <li><strong>Mobile (&lt; 768px):</strong> Full hamburger experience</li>
+                        <li><strong>Tablet (768px - 1024px):</strong> Enhanced touch targets</li>
+                        <li><strong>Desktop (&gt; 1024px):</strong> Optional sidebar mode</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>📋 Sidebar Layout (Desktop-First)</h4>
+                    <p>Persistent sidebar navigation optimized for desktop workflows.</p>
+                    <p><strong>Features:</strong></p>
+                    <ul>
+                        <li>Fixed sidebar with navigation</li>
+                        <li>Detailed stepper with descriptions</li>
+                        <li>Sticky header and scrollable content</li>
+                        <li>Graceful degradation to hamburger on mobile</li>
+                    </ul>
+                    <p><strong>Auto-conversion:</strong> Automatically switches to hamburger layout on mobile devices.</p>
+                </div>
+
+                <h3>Shared Layout Components</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h4>🏠 Header Component</h4>
+                        <p>Brand logo, user menu, hamburger button, and responsive navigation</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>👣 Footer Component</h4>
+                        <p>Multi-column layout with contact information and legal links</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>📊 Stepper Navigation</h4>
+                        <p>Progress indication with step markers and optional descriptions</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="json-page-renderer">
+                <h2>📄 JSON Page Renderer</h2>
+                
+                <div class="highlight-box">
+                    <h3>Configuration-Driven UI</h3>
+                    <p>The JSON Page Renderer enables rapid form creation and modification without code deployment, empowering business users while maintaining type safety and consistency.</p>
+                </div>
+
+                <h3>Page Schema Structure</h3>
+                <div class="code-block">
+                    <pre><code>interface PageConfig {
+  readonly id: string;                    // Unique page identifier
+  readonly layout?: LayoutKind;           // Layout type (column, row, grid)
+  readonly metadata?: PageMetadata;       // SEO and accessibility metadata
+  readonly nodes: readonly PageNode[];    // Component tree
+  readonly form?: FormConfig;             // Form configuration
+}
+
+interface PageNode {
+  readonly type: NodeKind;                // Component or layout type
+  readonly props?: Record&lt;string, unknown&gt;; // Component properties
+  readonly children?: readonly PageNode[]; // Child nodes for layouts
+  readonly bindings?: readonly FormBinding[]; // Form bindings
+  readonly validators?: readonly ValidatorConfig[]; // Validation rules
+}</code></pre>
+                </div>
+
+                <h3>Example Configuration</h3>
+                <div class="code-block">
+                    <pre><code>{
+  "id": "medispa-customer-information",
+  "layout": "column",
+  "metadata": {
+    "title": "MediSpa - Customer Information",
+    "description": "Customer information form for MediSpa insurance quote flow"
+  },
+  "nodes": [
+    {
+      "type": "section",
+      "children": [
+        {
+          "type": "radio",
+          "props": {
+            "label": "Type of Insured *",
+            "name": "typeOfInsured",
+            "options": [
+              { "label": "Corporation", "value": "corporation" },
+              { "label": "Individual", "value": "individual" }
+            ]
+          },
+          "bindings": [{ 
+            "formControl": "typeOfInsured", 
+            "defaultValue": "corporation" 
+          }],
+          "validators": [{ 
+            "type": "required", 
+            "message": "Type of insured is required" 
+          }]
+        }
+      ]
+    }
+  ]
+}</code></pre>
+                </div>
+            </section>
+
+            <section id="code-flow">
+                <h2>🔄 Code Flow & Data Flow</h2>
+                
+                <h3>Application Initialization</h3>
+                <div class="architecture-diagram">
+                    <h4>Page Load Sequence</h4>
+                    <p><strong>1. Route Navigation</strong></p>
+                    <p>User navigates → Angular Router → Layout Component → Page Renderer</p>
+                    
+                    <p><strong>2. Configuration Loading</strong></p>
+                    <p>Page Renderer → Renderer Service → HTTP Client → JSON Assets → Cache</p>
+                    
+                    <p><strong>3. Form Building</strong></p>
+                    <p>Page Config → Reactive Form → Form Controls → Validation</p>
+                    
+                    <p><strong>4. Component Rendering</strong></p>
+                    <p>Page Nodes → Component Registry → Dynamic Components → DOM</p>
+                </div>
+
+                <h3>Form Interaction Flow</h3>
+                <div class="feature-card">
+                    <h4>User Interaction Lifecycle</h4>
+                    <ol>
+                        <li><strong>Input Change:</strong> User interacts with form field</li>
+                        <li><strong>Signal Update:</strong> Component updates internal signal</li>
+                        <li><strong>Validation:</strong> Reactive validators run automatically</li>
+                        <li><strong>State Update:</strong> Form state signals update</li>
+                        <li><strong>Change Detection:</strong> OnPush change detection triggers</li>
+                        <li><strong>UI Update:</strong> DOM updates with new state</li>
+                        <li><strong>Cross-field Effects:</strong> Computed signals update dependencies</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section id="file-structure">
+                <h2>📁 File Structure & Responsibilities</h2>
+                
+                <div class="code-block">
+                    <pre><code>src/
+├── app/
+│   ├── features/                 # Feature modules (medispa, home, fnol)
+│   ├── app.component.ts          # Root application component
+│   ├── app.config.ts             # Application configuration  
+│   └── app.routes.ts             # Route configuration
+├── common/
+│   └── components/               # Reusable UI components
+│       ├── layout/               # Layout system components
+│       ├── button/               # Button component variants
+│       ├── text-field/           # Form input components
+│       └── [other-components]/   # Additional UI components
+├── design-tokens/                # Design system tokens
+│   ├── _colors.scss              # Color palette and semantic colors
+│   ├── _typography.scss          # Font families, sizes, weights
+│   ├── _spacing.scss             # Spacing scale and layout tokens
+│   ├── index.scss                # Combined token exports
+│   └── tokens.ts                 # TypeScript token constants
+├── renderer/                     # JSON page rendering system
+│   ├── page-renderer.component.ts # Main page renderer component
+│   ├── page-renderer.service.ts  # Configuration loading service
+│   ├── component-registry.ts     # Component type mapping
+│   ├── page-schema.ts            # TypeScript interfaces
+│   └── components/               # Dynamic renderer components
+└── assets/
+    └── json-pages/               # JSON page configurations
+        ├── page-config.json      # Page manifest
+        └── [page-configs].json   # Individual page files</code></pre>
+                </div>
+
+                <h3>Component Responsibilities</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h4>🎯 App Component</h4>
+                        <p>Application root, global providers, route outlet</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>🗺️ App Routes</h4>
+                        <p>Route configuration, lazy loading, feature modules</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>🏗️ Layout Components</h4>
+                        <p>Page structure, navigation, responsive behavior</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>🔧 Page Renderer</h4>
+                        <p>JSON-to-component transformation, form binding</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>🎨 Design Tokens</h4>
+                        <p>Centralized styling constants, theme variables</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>🧩 Common Components</h4>
+                        <p>Reusable UI primitives, form controls</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="best-practices">
+                <h2>✅ Best Practices</h2>
+                
+                <h3>Component Architecture</h3>
+                <div class="feature-card">
+                    <h4>Standalone Components with Signals</h4>
+                    <div class="code-block">
+                        <pre><code>@Component({
+  selector: 'pnc-example',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `&lt;div&gt;{{ data() }}&lt;/div&gt;`
+})
+export class ExampleComponent {
+  // Signal-based reactive state
+  private readonly state = signal&lt;ComponentState&gt;({ ... });
+  readonly data = computed(() => this.state().processedData);
+  
+  // Effects for side effects
+  constructor() {
+    effect(() => {
+      // Reactive side effects
+    });
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Performance Guidelines</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h4>⚡ OnPush Strategy</h4>
+                        <p>Use OnPush change detection with signals for optimal performance</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>🔄 Lazy Loading</h4>
+                        <p>Route-level and component-level lazy loading for code splitting</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>💾 Smart Caching</h4>
+                        <p>Multi-level caching for page configurations and computed values</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>📊 Performance Budget</h4>
+                        <p>Bundle size limits and Core Web Vitals monitoring</p>
+                    </div>
+                </div>
+
+                <h3>Accessibility Standards</h3>
+                <div class="feature-card">
+                    <h4>WCAG 2.1 AA Compliance</h4>
+                    <ul class="architecture-list">
+                        <li><strong>Semantic HTML:</strong> Proper heading hierarchy and landmark regions</li>
+                        <li><strong>Keyboard Navigation:</strong> Full keyboard accessibility with focus management</li>
+                        <li><strong>Screen Reader Support:</strong> ARIA labels and live regions</li>
+                        <li><strong>Color Contrast:</strong> Minimum 4.5:1 contrast ratio for normal text</li>
+                        <li><strong>Responsive Design:</strong> Mobile-friendly with zoom support up to 200%</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

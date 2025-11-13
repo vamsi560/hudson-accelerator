@@ -1,0 +1,39 @@
+@use 'src/common/components/util/tokens' as tokens;
+
+.navbar {
+  background: tokens.-primary;
+  color: tokens.-on-primary;
+  padding: tokens.-12 tokens.-24;
+
+  &__list {
+    display: flex;
+    gap: tokens.-24;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: tokens.-8;
+    color: inherit;
+    text-decoration: none;
+    font: tokens.-body-medium;
+    padding: tokens.-8 tokens.-12;
+    border-radius: tokens.-md;
+
+    &:hover,
+    &:focus-visible {
+      background: tokens.-elevated;
+      color: tokens.-on-elevated;
+      outline: 2px solid tokens.-ring;
+      outline-offset: 2px;
+    }
+
+    &--active {
+      background: tokens.-accent;
+      color: tokens.-on-accent;
+    }
+  }
+}

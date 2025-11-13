@@ -1,0 +1,263 @@
+@import '../../../design-tokens/index.scss';
+
+.medispa-customer-information {
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    padding: var(--pnc-spacing-lg);
+    background-color: var(--pnc-color-surface);
+    border-bottom: 1px solid var(--pnc-color-border);
+    
+    .page-title {
+      color: var(--pnc-color-primary-600);
+      font-size: var(--pnc-typography-h1-size);
+      font-weight: var(--pnc-typography-h1-weight);
+      margin: 0;
+      flex: 1;
+    }
+    
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--pnc-color-primary-500);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--pnc-typography-weight-semibold);
+      font-size: var(--pnc-typography-sm-size);
+    }
+    
+    .progress-steps {
+      margin-top: var(--pnc-spacing-md);
+      padding: var(--pnc-spacing-sm) 0;
+      
+      .step-indicator {
+        color: var(--pnc-color-text-muted);
+        font-size: var(--pnc-typography-sm-size);
+      }
+    }
+  }
+  
+  .form-content {
+    padding: var(--pnc-spacing-xl);
+    max-width: 1200px;
+    margin: 0 auto;
+    
+    .card {
+      background: var(--pnc-color-surface);
+      border: 1px solid var(--pnc-color-border);
+      border-radius: var(--pnc-radius-lg);
+      padding: var(--pnc-spacing-xl);
+      box-shadow: var(--pnc-elevation-sm);
+    }
+  }
+  
+  .form-row {
+    display: flex;
+    gap: var(--pnc-spacing-lg);
+    margin-bottom: var(--pnc-spacing-lg);
+    
+    &.full-width {
+      flex-direction: column;
+    }
+    
+    .col-6 {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+  
+  .form-group {
+    margin-bottom: var(--pnc-spacing-lg);
+    
+    label {
+      display: block;
+      font-weight: var(--pnc-typography-weight-medium);
+      color: var(--pnc-color-text);
+      margin-bottom: var(--pnc-spacing-sm);
+      font-size: var(--pnc-typography-base-size);
+      
+      &.required::after {
+        content: ' *';
+        color: var(--pnc-color-error);
+      }
+    }
+    
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: var(--pnc-spacing-sm) var(--pnc-spacing-md);
+      border: 1px solid var(--pnc-color-border);
+      border-radius: var(--pnc-radius-md);
+      font-size: var(--pnc-typography-base-size);
+      line-height: 1.5;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      
+      &:focus {
+        outline: none;
+        border-color: var(--pnc-color-primary-400);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+      
+      &::placeholder {
+        color: var(--pnc-color-text-muted);
+      }
+    }
+  }
+  
+  .radio-group {
+    .radio-options {
+      display: flex;
+      gap: var(--pnc-spacing-lg);
+      margin-top: var(--pnc-spacing-sm);
+      
+      .radio-option {
+        display: flex;
+        align-items: center;
+        gap: var(--pnc-spacing-sm);
+        
+        input[type="radio"] {
+          width: 16px;
+          height: 16px;
+          accent-color: var(--pnc-color-primary-500);
+        }
+        
+        label {
+          margin: 0;
+          font-weight: var(--pnc-typography-weight-normal);
+          cursor: pointer;
+        }
+      }
+    }
+  }
+  
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--pnc-spacing-xl);
+    border-top: 1px solid var(--pnc-color-border);
+    background-color: var(--pnc-color-surface-muted);
+    
+    button {
+      padding: var(--pnc-spacing-sm) var(--pnc-spacing-lg);
+      background-color: var(--pnc-color-primary-500);
+      color: white;
+      border: none;
+      border-radius: var(--pnc-radius-md);
+      font-size: var(--pnc-typography-base-size);
+      font-weight: var(--pnc-typography-weight-medium);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      
+      &:hover {
+        background-color: var(--pnc-color-primary-600);
+      }
+      
+      &:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+      }
+      
+      &:disabled {
+        background-color: var(--pnc-color-text-muted);
+        cursor: not-allowed;
+      }
+    }
+  }
+  
+  .page-footer {
+    background-color: var(--pnc-color-primary-700);
+    color: white;
+    
+    .footer-section {
+      h3, h4 {
+        margin: 0 0 var(--pnc-spacing-sm) 0;
+        color: white;
+      }
+      
+      p {
+        margin: 0 0 var(--pnc-spacing-xs) 0;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: var(--pnc-typography-sm-size);
+      }
+    }
+  }
+  
+  // Responsive styles
+  @media (max-width: 768px) {
+    .form-content {
+      padding: var(--pnc-spacing-md);
+      
+      .card {
+        padding: var(--pnc-spacing-lg);
+      }
+    }
+    
+    .form-row {
+      flex-direction: column;
+      gap: var(--pnc-spacing-md);
+      
+      .col-6 {
+        width: 100%;
+      }
+    }
+    
+    .radio-group .radio-options {
+      flex-direction: column;
+      gap: var(--pnc-spacing-sm);
+    }
+    
+    .page-header {
+      padding: var(--pnc-spacing-md);
+      
+      .page-title {
+        font-size: var(--pnc-typography-h2-size);
+      }
+    }
+    
+    .page-footer .footer-section {
+      text-align: center;
+      margin-bottom: var(--pnc-spacing-lg);
+    }
+  }
+}
+
+// Error states
+.form-error {
+  color: var(--pnc-color-error);
+  font-size: var(--pnc-typography-sm-size);
+  margin-top: var(--pnc-spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--pnc-spacing-xs);
+}
+
+.form-field.has-error {
+  input[type="text"],
+  textarea,
+  select {
+    border-color: var(--pnc-color-error);
+    
+    &:focus {
+      border-color: var(--pnc-color-error);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+  }
+}
+
+// Success states
+.form-field.has-success {
+  input[type="text"],
+  textarea,
+  select {
+    border-color: var(--pnc-color-success);
+    
+    &:focus {
+      border-color: var(--pnc-color-success);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+    }
+  }
+}

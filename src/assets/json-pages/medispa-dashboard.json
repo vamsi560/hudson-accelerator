@@ -1,0 +1,116 @@
+{
+  "id": "medispa-dashboard",
+  "metadata": {
+    "title": "Insurance Portals",
+    "description": "",
+    "insurance_portals": [
+      {
+        "id": "medispa",
+        "title": "MediSpa",
+        "description": "",
+        "icon": "Stethoscope",
+        "portalType": "medispa",
+        "config": "medispa.json",
+        "layout": "horizontal"
+      },
+      {
+        "id": "personal-umbrella",
+        "title": "Personal Umbrella",
+        "description": "",
+        "icon": "Umbrella",
+        "portalType": "personal-umbrella",
+        "config": "personal-umbrella.json",
+        "layout": "vertical"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "type": "section",
+      "props": {
+        "className": "medispa-dashboard__intro"
+      },
+      "children": [
+        {
+          "type": "heading",
+          "props": {
+            "textContent": "Insurance Portals",
+            "level": 2
+          }
+        },
+        {
+          "type": "text",
+          "props": {
+            "textContent": "Select a portal to review program details, start an application, or continue where you left off."
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "props": {
+        "className": "medispa-dashboard__grid"
+      },
+      "children": [
+        {
+          "type": "card",
+          "props": {
+            "title": "MediSpa",
+            "subtitle": "Tailored coverage for medical spas",
+            "className": "medispa-dashboard__card"
+          },
+          "children": [
+            {
+              "type": "text",
+              "props": {
+                "textContent": "Create quotes, manage submissions, and review underwriting guidelines for MediSpa practices."
+              }
+            },
+            {
+              "type": "button",
+              "props": {
+                "label": "Open MediSpa",
+                "variant": "primary",
+                "actions": [
+                  {
+                    "type": "navigate",
+                    "route": "/medispa/quote-flow"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "props": {
+            "title": "Personal Umbrella",
+            "subtitle": "High-limit personal coverage",
+            "className": "medispa-dashboard__card"
+          },
+          "children": [
+            {
+              "type": "text",
+              "props": {
+                "textContent": "Access personal umbrella workflows, appetite guidelines, and appetite summaries."
+              }
+            },
+            {
+              "type": "button",
+              "props": {
+                "label": "Open Personal Umbrella",
+                "variant": "secondary",
+                "actions": [
+                  {
+                    "type": "navigate",
+                    "route": "/portal/personal-umbrella"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

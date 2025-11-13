@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pnc-spacing-4, 1rem);
+  padding: var(--pnc-spacing-5, 1.25rem);
+  border-radius: var(--pnc-radius-lg, 0.75rem);
+  background: var(--pnc-color-surface, #ffffff);
+  color: var(--pnc-color-text-primary, #0f172a);
+  box-shadow: var(--pnc-elevation-100, 0 12px 30px rgba(15, 23, 42, 0.12));
+}
+
+.card__header,
+.card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: var(--pnc-font-body-medium, 500 1rem/1.4 var(--pnc-font-family-base, 'Inter', sans-serif));
+}
+
+.card[data-variant='success'] {
+  border-inline-start: 4px solid var(--pnc-color-success-500, #16a34a);
+}
+
+.card[data-variant='warning'] {
+  border-inline-start: 4px solid var(--pnc-color-warning-500, #d97706);
+}
+
+.card[data-variant='error'] {
+  border-inline-start: 4px solid var(--pnc-color-danger-500, #dc2626);
+}
+
+.card[data-variant='info'] {
+  border-inline-start: 4px solid var(--pnc-color-info-500, #0ea5e9);
+}

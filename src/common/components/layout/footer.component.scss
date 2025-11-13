@@ -1,0 +1,176 @@
+@import '../../../design-tokens/index.scss';
+
+.footer {
+  background-color: var(--pnc-color-primary-700);
+  color: white;
+  
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--pnc-spacing-xl) var(--pnc-spacing-lg);
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--pnc-spacing-xl);
+    margin-bottom: var(--pnc-spacing-lg);
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: var(--pnc-spacing-lg);
+    }
+  }
+
+  &__brand {
+    &-title {
+      font-size: var(--pnc-typography-h3-size);
+      font-weight: var(--pnc-typography-h3-weight);
+      color: white;
+      margin: 0 0 var(--pnc-spacing-sm) 0;
+    }
+
+    &-description {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: var(--pnc-typography-sm-size);
+      line-height: 1.5;
+      margin: 0;
+    }
+  }
+
+  &__sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--pnc-spacing-lg);
+
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+      gap: var(--pnc-spacing-md);
+    }
+  }
+
+  &__section {
+    &-title {
+      font-size: var(--pnc-typography-base-size);
+      font-weight: var(--pnc-typography-weight-semibold);
+      color: white;
+      margin: 0 0 var(--pnc-spacing-sm) 0;
+    }
+
+    &-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--pnc-spacing-xs);
+    }
+
+    &-item {
+      margin: 0;
+    }
+
+    &-link {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-size: var(--pnc-typography-sm-size);
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: white;
+        text-decoration: underline;
+      }
+
+      &:focus {
+        outline: 2px solid rgba(255, 255, 255, 0.5);
+        outline-offset: 2px;
+        border-radius: var(--pnc-radius-sm);
+      }
+    }
+
+    &-text {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: var(--pnc-typography-sm-size);
+      line-height: 1.4;
+
+      strong {
+        color: white;
+      }
+    }
+  }
+
+  &__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: var(--pnc-spacing-md);
+    margin-top: var(--pnc-spacing-lg);
+  }
+
+  &__copyright {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--pnc-typography-sm-size);
+    margin: 0;
+  }
+
+  // Variant styles
+  &--light {
+    background-color: var(--pnc-color-surface-muted);
+    color: var(--pnc-color-text);
+
+    .footer__brand-title,
+    .footer__section-title {
+      color: var(--pnc-color-text);
+    }
+
+    .footer__brand-description,
+    .footer__section-text {
+      color: var(--pnc-color-text-muted);
+    }
+
+    .footer__section-link {
+      color: var(--pnc-color-text-muted);
+
+      &:hover {
+        color: var(--pnc-color-primary-600);
+      }
+
+      &:focus {
+        outline-color: var(--pnc-color-primary-400);
+      }
+    }
+
+    .footer__bottom {
+      border-color: var(--pnc-color-border);
+    }
+
+    .footer__copyright {
+      color: var(--pnc-color-text-muted);
+    }
+  }
+
+  &--dark {
+    background-color: var(--pnc-color-surface-elevated);
+    color: white;
+  }
+}
+
+// Mobile optimizations
+@media (max-width: 480px) {
+  .footer {
+    &__container {
+      padding: var(--pnc-spacing-lg) var(--pnc-spacing-md);
+    }
+
+    &__content {
+      gap: var(--pnc-spacing-md);
+    }
+
+    &__brand-title {
+      font-size: var(--pnc-typography-h4-size);
+    }
+
+    &__sections {
+      gap: var(--pnc-spacing-sm);
+    }
+  }
+}

@@ -1,0 +1,101 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.medispa-step {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: clamp(var(--pnc-spacing-5), 5vw, var(--pnc-spacing-8));
+  display: flex;
+  flex-direction: column;
+  gap: var(--pnc-spacing-6);
+}
+
+.medispa-step__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pnc-spacing-3);
+}
+
+.medispa-step__header pnc-button {
+  align-self: flex-start;
+}
+
+.medispa-step__form {
+  display: grid;
+  gap: var(--pnc-spacing-4);
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+
+.medispa-step__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pnc-spacing-2);
+}
+
+.medispa-step__field > * {
+  width: 100%;
+}
+
+.medispa-step__field[data-full-row='true'] {
+  grid-column: 1 / -1;
+}
+
+.medispa-step__error {
+  color: var(--pnc-color-danger-500);
+  font-size: 0.85rem;
+}
+
+.medispa-step__field--hidden {
+  display: none;
+}
+
+.medispa-step__field label,
+.medispa-step__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pnc-spacing-2);
+  font-size: clamp(0.9rem, 1vw + 0.5rem, 1rem);
+}
+
+.medispa-step__fieldset label {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--pnc-spacing-2);
+}
+
+.medispa-step__field input,
+.medispa-step__field select {
+  padding: var(--pnc-spacing-3);
+  border-radius: var(--pnc-radius-md, 0.5rem);
+  border: 1px solid var(--pnc-color-border);
+  background: var(--pnc-color-surface);
+}
+
+.medispa-step__field--hidden {
+  display: none;
+}
+
+.medispa-step__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.medispa-step__actions pnc-button {
+  min-width: 8rem;
+}
+
+.medispa-step__actions button {
+  padding: var(--pnc-spacing-2) var(--pnc-spacing-5);
+  border-radius: var(--pnc-radius-pill, 9999px);
+  border: none;
+  background: var(--pnc-color-primary-500);
+  color: #fff;
+  cursor: pointer;
+}
+
+.medispa-step__unsupported {
+  color: var(--pnc-color-text-muted);
+  font-style: italic;
+}

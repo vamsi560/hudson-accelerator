@@ -1,0 +1,31 @@
+@use 'src/common/components/util/tokens' as tokens;
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-12;
+
+  &__trigger {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: tokens.$space-12 tokens.$space-16;
+    border-radius: tokens.$radius-md;
+    border: 1px solid tokens.$border-subtle;
+    background: tokens.$surface-elevated;
+    color: tokens.$text-primary;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid tokens.$focus-ring;
+      outline-offset: 2px;
+    }
+  }
+
+  &__panel {
+    padding: tokens.$space-16;
+    border-radius: tokens.$radius-md;
+    background: tokens.$surface-muted;
+  }
+}

@@ -1,0 +1,85 @@
+@use 'sass:color';
+
+.multi-select {
+  position: relative;
+
+  &__trigger {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--pnc-spacing-3);
+    padding: var(--pnc-spacing-3) var(--pnc-spacing-4);
+    border-radius: var(--pnc-radius-md);
+    border: 1px solid color.adjust(#cbd5f5, $alpha: -0.1);
+    background: var(--pnc-color-surface);
+    color: var(--pnc-color-text);
+    cursor: pointer;
+    transition: border-color var(--pnc-duration-base) var(--pnc-ease-standard),
+      box-shadow var(--pnc-duration-base) var(--pnc-ease-standard);
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--pnc-color-primary-400);
+      box-shadow: 0 0 0 3px color.change(#0ea5e9, $alpha: 0.15);
+    }
+  }
+
+  &__icon {
+    font-size: var(--pnc-font-size-lg);
+    line-height: 1;
+  }
+
+  &__options {
+    position: absolute;
+    z-index: 3;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 100%;
+    max-height: 260px;
+    overflow-y: auto;
+    margin: 0;
+    padding: var(--pnc-spacing-2) 0;
+    list-style: none;
+    background: var(--pnc-color-surface);
+    border-radius: var(--pnc-radius-md);
+    box-shadow: var(--pnc-shadow-md);
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: var(--pnc-spacing-3);
+    padding: var(--pnc-spacing-2) var(--pnc-spacing-4);
+    cursor: pointer;
+    transition: background-color var(--pnc-duration-base) var(--pnc-ease-standard);
+
+    &:hover,
+    &:focus-visible {
+      background: var(--pnc-color-surface-muted);
+    }
+
+    &--selected {
+      background: var(--pnc-color-primary-100);
+      color: var(--pnc-color-primary-700);
+    }
+
+    &--disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__checkbox {
+    width: 1.25rem;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--pnc-font-size-sm);
+  }
+}

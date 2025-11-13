@@ -1,0 +1,23 @@
+@use 'src/common/components/util/tokens' as tokens;
+
+.dropdown-basic {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-8;
+
+  &__label {
+    font: tokens.$font-body-medium;
+  }
+
+  &__select {
+    padding: tokens.$space-12 tokens.$space-16;
+    border-radius: tokens.$radius-md;
+    border: 1px solid tokens.$border-subtle;
+    background: tokens.$surface-elevated;
+
+    &:focus-visible {
+      outline: 2px solid tokens.$focus-ring;
+      outline-offset: 2px;
+    }
+  }
+}

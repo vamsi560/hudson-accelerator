@@ -1,0 +1,29 @@
+@use '@angular/material' as mat;
+@use 'design-tokens/index.scss';
+@use 'design-tokens/material-theme.scss' as material-theme;
+
+@include mat.core();
+
+/* Apply design tokens baseline */
+@include material-theme.all-component-themes();
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--pnc-color-surface);
+  color: var(--pnc-color-text);
+  font-family: var(--pnc-font-family-sans);
+}
+
+body {
+  line-height: var(--pnc-line-height-normal);
+  font-size: var(--pnc-font-size-md);
+}
+
+.container {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}

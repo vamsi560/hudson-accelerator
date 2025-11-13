@@ -1,0 +1,12 @@
+@use './_colors.scss';
+@use './_typography.scss';
+@use './_spacing.scss';
+@use './_elevation.scss';
+@use './_animations.scss';
+
+:root {
+  color: var(--pnc-color-text);
+  font-family: var(--pnc-font-family-sans);
+  background-color: var(--pnc-color-surface);
+}
+
