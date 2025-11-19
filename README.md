@@ -1,177 +1,102 @@
-# PNC UI Accelerator
+# MyApp
 
-A modern Angular 20 application built with clean architecture principles, featuring dynamic page rendering and a comprehensive design system.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
 
-## 🚀 Features
+## Development server
 
-- **Clean Architecture**: Organized code structure for maintainability and scalability
-- **Standalone Components**: Modern Angular architecture
-- **Zoneless Change Detection**: Using `@angular/core/rxjs-interop`
-- **State Management**: Angular Signals for reactive state handling
-- **Server-Side Rendering**: Angular Universal integration
-- **Design System**: Custom design tokens with SCSS
-- **Dynamic Page Rendering**: JSON-driven page composition
-- **Modern Development**: TypeScript strict mode, ESLint, and Prettier
+To start a local development server, run:
 
-## 📁 Project Structure
-
-```
-pnc-ui-accelerator/
-├── src/
-│   ├── app/
-│   │   ├── core/               # Application-wide services, guards, and interceptors
-│   │   │   ├── guards/         # Route guards
-│   │   │   ├── interceptors/   # HTTP interceptors
-│   │   │   ├── services/       # Core services
-│   │   │   └── layout/         # Main layout components
-│   │   │
-│   │   ├── features/          # Feature modules
-│   │   │   ├── home/          # Home feature
-│   │   │   ├── policies/      # Policies feature
-│   │   │   ├── claims/        # Claims feature
-│   │   │   └── submissions/   # Submissions feature
-│   │   │
-│   │   ├── common/           # Shared resources
-│   │   │   ├── components/   # Reusable components
-│   │   │   ├── directives/   # Custom directives
-│   │   │   └── pipes/        # Custom pipes
-│   │   │
-│   │   ├── app.component.ts  # Root component
-│   │   ├── app.config.ts     # App configuration
-│   │   └── app.routes.ts     # Root routing
-│   │
-│   ├── design-tokens/        # Design system tokens
-│   │   └── _tokens.scss      # Design variables
-│   │
-│   ├── renderer/            # Dynamic page rendering engine
-│   │   └── page-renderer.service.ts
-│   │
-│   ├── assets/
-│   │   └── json-pages/     # Dynamic page definitions
-│   │
-│   ├── main.ts            # Application entry point
-│   └── styles.scss        # Global styles
-│
-├── package.json          # Dependencies and scripts
-├── tsconfig.json        # TypeScript configuration
-├── .eslintrc.json      # ESLint configuration
-└── .prettierrc         # Prettier configuration
+```bash
+ng serve
 ```
 
-## 🛠️ Setup Requirements
+Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-- Node.js version 20.19.0 or higher
-- npm 8.0.0 or higher
+## Code scaffolding
 
-## 📥 Installation
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-2. Start the development server:
-   ```bash
-   npm run start
-   ```
-
-3. For production build with SSR:
-   ```bash
-   npm run build:ssr
-   npm run serve:ssr
-   ```
-
-## 🎨 Design System
-
-The project uses a comprehensive design system implemented through SCSS tokens:
-
-- Colors
-- Typography
-- Spacing
-- Shadows
-- Border radius
-- Z-index layers
-
-Access design tokens through the `_tokens.scss` file.
-
-## 🔄 Dynamic Page Rendering
-
-The application includes a JSON-driven page rendering engine that allows for dynamic page composition:
-
-1. Define page layouts in `/assets/json-pages/`
-2. Use the `PageRendererService` to load and render pages
-3. Configure components through JSON structures
-
-Example page configuration:
-\`\`\`json
-{
-  "layout": "default",
-  "components": [
-    {
-      "type": "header",
-      "props": {
-        "title": "Welcome"
-      }
-    }
-  ]
-}
-\`\`\`
-
-## 🧩 Core Features Implementation
-
-### Standalone Components
-All components are configured as standalone, reducing bundle size and improving modularity:
-
-```typescript
-@Component({
-  standalone: true,
-  imports: [CommonModule],
-  // ...
-})
+```bash
+ng generate component component-name
 ```
 
-### Zoneless Change Detection
-Implemented using `@angular/core/rxjs-interop`:
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-```typescript
-import { effect } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+```bash
+ng generate --help
 ```
 
-### Angular Signals
-State management using Angular's built-in signals:
+## Building
 
-```typescript
-export class MyComponent {
-  counter = signal(0);
-  doubled = computed(() => this.counter() * 2);
+To build the project run:
+
+```bash
+ng build
+```
+
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+
+## Running unit tests
+
+To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+
+```bash
+ng test
+```
+
+## Running end-to-end tests
+
+For end-to-end (e2e) testing, run:
+
+```bash
+ng e2e
+```
+
+Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+
+## JSON-Driven Dynamic Form Engine (Zoneless + Signals)
+
+This application includes a dynamic rendering engine that consumes JSON models (e.g. `assets/medispa.json`) to build multi-step flows and standalone forms using:
+
+- Angular 20 Standalone APIs (implicit standalone components)
+- Zoneless change detection (`provideZonelessChangeDetection`)
+- Signals for reactive UI visibility & flow navigation
+- Angular Material form controls
+- Reusable shared components under `src/app/shared/components`
+
+### How It Works
+1. A route such as `/form/customerInformationModel` loads the JSON model key `customerInformationModel`.
+2. The `JsonFormService` loads the JSON asset once and builds a `FormGroup` with mapped validators.
+3. `DynamicFormComponent` renders each field through `DynamicFieldComponent`, selecting the proper shared component.
+4. Field visibility is recomputed via signals based on `dependsOn` / `hideWhenDepNotMet` rules.
+5. Multi-step flows (e.g. `quoteFlow`) are exposed at the `/quote` route and use the existing `StepperComponent` for navigation. Buttons with `onClickHandler: "handleNext"` advance the flow.
+
+### Adding a New JSON Model
+Add a new model definition to `assets/medispa.json`:
+```json
+"newModelKey": {
+	"fields": [
+		{ "label": "Name", "name": "name", "component": "TextInput", "value": "", "validationRules": { "required": { "value": true } } }
+	],
+	"buttons": [ { "label": "Submit", "type": "submit", "onClickHandler": "onSubmit" } ]
 }
 ```
+Then navigate to `/form/newModelKey`.
 
-## 🔒 Security & Best Practices
+### Supported Field Component Values
+`TextInput`, `Radio`, `Select`, `DatePicker`, `Textarea` (fallback defaults to text input). You can extend mapping in `DynamicFieldComponent`.
 
-- Strict TypeScript configuration
-- Comprehensive ESLint rules
-- Consistent code formatting with Prettier
-- Route guards for protected features
-- HTTP interceptors for API calls
-- Lazy loading for optimal performance
+### Flow Example
+Define a flow array (e.g. `quoteFlow`) with step objects referencing endpoints (`"/customerInformationModel"`). Navigate to `/quote` to start.
 
-## 📚 Additional Documentation
+### Extending
+- Add new shared component and map it inside `DynamicFieldComponent`.
+- Introduce custom validators by expanding `JsonFormService.mapValidators`.
+- Hook API submission inside `DynamicFormComponent.onButton` where the payload is logged.
 
-- [Core Services](docs/CORE_SERVICES.md)
-- [Design System](docs/DESIGN_SYSTEM.md)
-- [Page Renderer](docs/PAGE_RENDERER.md)
-- [Contributing Guidelines](CONTRIBUTING.md)
+### Accessibility
+Components rely on Angular Material's accessible primitives. Ensure each JSON field has a `label`; optional `ariaLabel` may be added for further clarity.
 
-## 🤝 Contributing
+## Additional Resources
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
