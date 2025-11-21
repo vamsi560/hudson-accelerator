@@ -1,2 +1,2 @@
 // Deprecated: ToasterComponent removed. Placeholder.
-export {}; 
+// File retained intentionally; no exports required.

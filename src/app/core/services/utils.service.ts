@@ -15,9 +15,13 @@ export class UtilsService {
     };
   }
 
-  // Example: deep clone
+  // Example: deep clone using structuredClone with JSON fallback for very old environments
   deepClone<T>(obj: T): T {
-    return JSON.parse(JSON.stringify(obj));
+    try {
+      return structuredClone(obj);
+    } catch {
+      return JSON.parse(JSON.stringify(obj));
+    }
   }
 
   // Add more utility functions as needed

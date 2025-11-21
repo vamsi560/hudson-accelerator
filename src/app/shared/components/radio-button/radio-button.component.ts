@@ -25,6 +25,7 @@ export class RadioButtonComponent {
 
   protected readonly radioValue = signal(this.value);
   protected readonly isDisabled = signal(this.disabled);
+  labelId = 'radio-label-' + Math.random().toString(36).slice(2);
 
   onChange(value: string) {
     this.valueChange.emit(value);

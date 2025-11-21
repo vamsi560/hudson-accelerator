@@ -39,12 +39,11 @@ export class JsonFormService {
 
   constructor() {
     this.validation = inject(ValidationService);
-    // Lazy auto prefill between steps when advancing
+    // Placeholder for future cross-step prefill logic; remove unused idx variable.
     effect(() => {
       const steps = this.flowSteps();
-      const idx = this.currentStepIndex();
+      this.currentStepIndex(); // establish reactive dependency
       if (!steps || steps.length === 0) return;
-      // Nothing special yet; placeholder for future cross-step prefill logic
     });
   }
 
@@ -52,7 +51,7 @@ export class JsonFormService {
 
   loadConfigFromAsset() {
     // In-memory load (no HTTP). Previously fetched from assets/medispa.json.
-    const cfg = MEDISPA_CONFIG as JsonConfigRoot;
+    const cfg: JsonConfigRoot = MEDISPA_CONFIG;
     this.config.set(cfg);
     this.isLoaded.set(true);
     this.loadError.set(null);
@@ -84,7 +83,7 @@ export class JsonFormService {
       // Debug: ensure we only advance one step at a time
       console.debug('[JsonFormService] Advancing from step', this.currentStepIndex(), 'to', next, 'endpoint', steps[next].endpoint);
       this.currentStepIndex.set(next);
-      this.loadModelByEndpoint(steps[next].endpoint.replace(/^[\/]/, ''));
+      this.loadModelByEndpoint(steps[next].endpoint.replace(/^\//, ''));
     }
   }
 
@@ -96,7 +95,7 @@ export class JsonFormService {
       this.captureAggregatedValues();
       console.debug('[JsonFormService] Moving back from step', this.currentStepIndex(), 'to', prev, 'endpoint', steps[prev].endpoint);
       this.currentStepIndex.set(prev);
-      this.loadModelByEndpoint(steps[prev].endpoint.replace(/^[\/]/, ''));
+      this.loadModelByEndpoint(steps[prev].endpoint.replace(/^\//, ''));
     }
   }
 

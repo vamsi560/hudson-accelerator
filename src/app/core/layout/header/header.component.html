@@ -1,6 +1,6 @@
 <header class="app-header" role="banner">
   <div class="brand-group">
-    <a routerLink="/form/customerInformationModel" class="brand" aria-label="MediSpa Home">MediSpa</a>
+    <a routerLink="/medispa" class="brand" aria-label="MediSpa Home" aria-current="page">MediSpa</a>
   </div>
-  <div class="user" [attr.aria-label]="userLabel()" role="img">{{ initials() }}</div>
+  <img class="user-avatar" [src]="avatarDataUri()" [alt]="userLabel()" width="40" height="40" decoding="async" />
 </header>

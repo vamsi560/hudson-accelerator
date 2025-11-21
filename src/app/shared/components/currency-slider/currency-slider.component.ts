@@ -36,7 +36,7 @@ export class CurrencySliderComponent {
 	protected readonly formattedValue = signal(this.format(this.value));
 
 	// Sync if parent changes the value input after initial render
-		private syncEffect = effect(() => {
+		private readonly syncEffect = effect(() => {
 		const incoming = this.value;
 		if (incoming !== this.valueSignal()) {
 			this.valueSignal.set(incoming);

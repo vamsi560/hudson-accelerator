@@ -1,5 +1,5 @@
-<div class="radio-group" role="radiogroup" [attr.aria-label]="ariaLabel || label">
-  <label class="radio-label">{{ label }}</label>
+<div class="radio-group" role="radiogroup" [attr.aria-labelledby]="labelId">
+  <label class="radio-label" [id]="labelId">{{ label }}</label>
   <mat-radio-group
     [value]="value"
     [disabled]="disabled"

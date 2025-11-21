@@ -1,2 +1,2 @@
 // Deprecated: DialogComponent removed. Placeholder to avoid stale references.
-export {}; 
+// File retained intentionally; no exports required.

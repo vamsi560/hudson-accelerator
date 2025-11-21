@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -18,7 +18,7 @@ export interface StepperStep {
   templateUrl: './stepper.component.html',
   styleUrls: ['./stepper.component.scss']
 })
-export class StepperComponent implements OnChanges {
+export class StepperComponent {
   @Input({ required: true }) steps!: StepperStep[];
   // Driven entirely by parent; we don't keep an internal divergent copy.
   @Input() currentStep = 0;
@@ -27,10 +27,7 @@ export class StepperComponent implements OnChanges {
   @Output() stepChange = new EventEmitter<number>();
   @Output() completed = new EventEmitter<void>();
 
-  // Reflect any external changes (e.g. Next button) directly; template binds to currentStep.
-  ngOnChanges(_changes: SimpleChanges) {
-    // No additional side-effects for now; placeholder if we later need to recalc completion flags.
-  }
+  // No lifecycle hook needed: parent drives currentStep and steps; avoids empty ngOnChanges.
 
   onStepChange(index: number) {
     this.stepChange.emit(index);

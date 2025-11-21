@@ -37,7 +37,7 @@ import { ValidationService } from '../../services/validation.service';
 					<div class="quote-summary" role="region" aria-label="Quote Summary">
 						<h3>Quick Quote Summary</h3>
 						<p class="price">{{ field().price }}</p>
-						<ul class="details" role="list">
+						<ul class="details">
 							@for (d of field().details || []; track d) { <li>{{ d }}</li> }
 						</ul>
 					</div>
@@ -45,7 +45,7 @@ import { ValidationService } from '../../services/validation.service';
 				@case ('FullQuoteSummary') {
 					<div class="full-quote-summary" role="region" aria-label="Full Quote Summary">
 						<h3>Full Quote Summary</h3>
-						<ul role="list" class="summary-fields">
+						<ul class="summary-fields">
 							@for (sf of field().summaryFields || []; track sf.label) { <li><strong>{{ sf.label }}:</strong> {{ sf.value }}</li> }
 						</ul>
 					</div>
@@ -82,22 +82,22 @@ export class DynamicFieldComponent {
 
 	protected readonly showError = computed(() => {
 		this.statusVersion(); // depend on version signal
-		const c = this.control();
 		const svcErr = this.serviceError();
-		return !!svcErr || (!!c && c.invalid && (c.dirty || c.touched));
+		const ctrl = this.control();
+		return !!svcErr || (ctrl?.invalid && (ctrl?.dirty || ctrl?.touched));
 	});
 	protected readonly firstError = computed(() => {
 		const svcErr = this.serviceError();
 		if (svcErr) return svcErr;
-		const c = this.control();
+		const errors = this.control()?.errors as Record<string, any> | null;
 		const f = this.field();
-		if (!c || !c.errors) return '';
-		if (c.errors['required']) return f.validationRules?.required?.errMessage || f.validationRules?.required?.message || 'This field is required';
-		if (c.errors['min']) return f.validationRules?.min?.message || 'Value is below minimum';
-		if (c.errors['max']) return f.validationRules?.max?.message || 'Value exceeds maximum';
-		if (c.errors['minlength']) return f.validationRules?.minLength?.message || `Minimum length is ${c.errors['minlength'].requiredLength}`;
-		if (c.errors['maxlength']) return f.validationRules?.maxLength?.message || `Maximum length is ${c.errors['maxlength'].requiredLength}`;
-		if (c.errors['pattern']) return f.validationRules?.pattern?.message || 'Invalid format';
+		if (!errors) return '';
+		if (errors['required']) return f.validationRules?.required?.errMessage ?? f.validationRules?.required?.message ?? 'This field is required';
+		if (errors['min']) return f.validationRules?.min?.message ?? 'Value is below minimum';
+		if (errors['max']) return f.validationRules?.max?.message ?? 'Value exceeds maximum';
+		if (errors['minlength']) return f.validationRules?.minLength?.message ?? `Minimum length is ${errors['minlength'].requiredLength}`;
+		if (errors['maxlength']) return f.validationRules?.maxLength?.message ?? `Maximum length is ${errors['maxlength'].requiredLength}`;
+		if (errors['pattern']) return f.validationRules?.pattern?.message ?? 'Invalid format';
 		return 'Invalid value';
 	});
 

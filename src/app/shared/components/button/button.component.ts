@@ -2,9 +2,7 @@ import { Component, Input, Output, EventEmitter, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
-export interface ButtonAction {
-  (event: Event): void;
-}
+export type ButtonAction = (event: Event) => void;
 
 export interface ButtonCustomStyle {
   [klass: string]: any;
