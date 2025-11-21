@@ -1,6 +1,7 @@
-<div class="radio-group" role="radiogroup" [attr.aria-labelledby]="labelId">
-  <label class="radio-label" [id]="labelId">{{ label }}</label>
+<fieldset class="radio-group" [attr.aria-describedby]="error ? errorId : null">
+  <legend class="radio-label" [id]="labelId">{{ label }}</legend>
   <mat-radio-group
+    [attr.aria-labelledby]="labelId"
     [value]="value"
     [disabled]="disabled"
     [required]="required"
@@ -10,6 +11,6 @@
     }
   </mat-radio-group>
   @if (error) {
-    <div class="radio-error" role="alert">{{ error }}</div>
+    <div class="radio-error" [id]="errorId" role="alert">{{ error }}</div>
   }
-</div>
+</fieldset>
